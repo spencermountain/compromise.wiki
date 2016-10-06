@@ -6,10 +6,6 @@ It also works under the constraint of being a *single-file, immediate-use* web-l
 
 Check it out on [cdnjs](https://cdnjs.com/libraries/nlp_compromise) or [npm](https://www.npmjs.com/package/nlp_compromise).
 
-# Getting Started
-
-See a [the getting started page](https://github.com/nlp-compromise/nlp_compromise/wiki/Getting-Started).
-
 # Contribution
 
 As for this wiki, feel free to edit it liberally as you wish. Join the [slack group](http://superscript-slackin.herokuapp.com) to bubble some ideas. 
