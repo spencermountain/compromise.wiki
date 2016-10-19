@@ -37,6 +37,24 @@ nlp('we went to the doctor to visit.').to('plural').render('text')
 //he went to the doctors to visit.
 ```
 
+Instead of `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect a list of terms, just as easy as acting on a single term.
+
+One word is now just a list of words, of length 1.
+
+The idea is that now you can work on **arbitrary** text without **arbitrary** `nlp_compromise` choices getting in the way:
+```javascript
+r= nlp('singing').conjugate()
+//valid
+
+r= nlp('would have been singing').conjugate()
+//valid
+
+r= nlp('john was singing').conjugate()
+//valid
+
+r= nlp('john was singing. Sara was singing.').conjugate()
+//valid
+```
 #API
 ##Change/Transform `.render()`
 ```javascript
