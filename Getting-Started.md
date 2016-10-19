@@ -16,8 +16,9 @@ nlp_compromise can run easily on server and client sides.
 > `npm install nlp_compromise`
 
 ```javascript
-let nlp = require('nlp_compromise');
-nlp.noun('dinosaur').pluralize();
+var nlp = require('nlp_compromise');
+var t=nlp('dinosaur').toPlural();
+console.log(t.text())
 // 'dinosaurs'
 ```
 
