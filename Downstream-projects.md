@@ -6,6 +6,7 @@
 * [Begin.com](http://begin.com) - task management bot
 * [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
 * [VoicePlay](https://github.com/tajddin/voiceplay) - amazon echo skill for mediaplayers
+* [weBuild](https://webuild.sg/) - slackbot for events in singapore
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
