@@ -1,12 +1,13 @@
 ## UI
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
 
-## Bots
+## Interaction
 * [Ava.ai](https://github.com/ava-ia/core) - virtual assistant
 * [Begin.com](http://begin.com) - task management bot
 * [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
 * [VoicePlay](https://github.com/tajddin/voiceplay) - amazon echo skill for mediaplayers
 * [weBuild](https://webuild.sg/) - slackbot for events in singapore
+* [Milestones](http://turbopape.github.io/milestones/)- task-planning & scheduling through natural language
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
