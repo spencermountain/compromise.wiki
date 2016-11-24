@@ -1,19 +1,25 @@
-## UI
+##Text interface
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
-
-## Interaction
-* [Ava.ai](https://github.com/ava-ia/core) - virtual assistant
-* [Begin.com](http://begin.com) - task management bot
-* [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
+* [recipeek](https://github.com/mbchoa/recipeek) - recipe discovery app using NLP 
 * [VoicePlay](https://github.com/tajddin/voiceplay) - amazon echo skill for mediaplayers
 * [weBuild](https://webuild.sg/) - slackbot for events in singapore
 * [Milestones](http://turbopape.github.io/milestones/)- task-planning & scheduling through natural language
+* [Toki](https://github.com/kevinsuh/toki) - time-management slack bot
+
+## Conversation
+* [Ava.ai](https://github.com/ava-ia/core) - virtual assistant
+* [Begin.com](http://begin.com) - task management bot
+* [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
+
+## Natural Language Generation
+* [Malepropp](https://github.com/MichaelPaulukonis/malepropp)
 
 ## Software tools
 * [Topick](https://github.com/siawyoung/topick) - Topic-extraction in html
 * [Ngrammer](https://github.com/claudiorodriguez/ngrammer) - sourcecode analysis
 * [EventSource](https://github.com/lgomez/eventsourced) - software state-change analysis
 * [Eventn](https://eventn.com) - interpretation and manipulation [of sms messages](https://eventn.com/recipes/text-parsing-with-nlp-compromise) as-a-service
+
