@@ -10,6 +10,7 @@
 * [Ava.ai](https://github.com/ava-ia/core) - virtual assistant
 * [Begin.com](http://begin.com) - task management bot
 * [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
+* [toPlayFor](http://www.toplayfor.com/) - interactive storytelling game
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
