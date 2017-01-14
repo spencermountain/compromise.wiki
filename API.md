@@ -1,3 +1,5 @@
+:boom: this is the docs for v6. if you are using v7, just send me a slack msg rn:boom:
+
 *nlp_compromise* has three main classes, *Term*, *Sentence*, and *Text*:
 ```coffeescript
 Term => # A word/token with a Part-of-speech
