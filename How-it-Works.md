@@ -18,4 +18,4 @@ Some tags in nlp_comp are also classes, with ad-hoc methods to extend `Term`.
 
 For example, when a term `t` becomes recognised as a Verb, it earns the method `t.conjugate()`.
 
-nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the mappings & tagset [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/sentence/pos/parts_of_speech.js#L57)
+nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the tagset [here](https://github.com/nlp-compromise/compromise/blob/master/src/tags/tree.js)
