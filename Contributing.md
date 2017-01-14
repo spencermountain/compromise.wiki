@@ -1,19 +1,12 @@
-# Contributing to NLP-Compromise
-
-We'd love for you to contribute to our source code and to make NLP-Compromise even better than it is
+We'd love for you to contribute to our source code and to make compromise even better than it is
 today! Here are the guidelines we'd like you to follow:
 
- - [Code of Conduct](#coc)
  - [Question or Problem?](#question)
  - [Issues and Bugs](#issue)
  - [Feature Requests](#feature)
  - [Submission Guidelines](#submit)
  - [Coding Rules](#rules)
  - [Further Info](#info)
-
-## <a name="coc"></a> Code of Conduct
-
-Help us keep NLP-Compromise open and inclusive. Please read and follow our [Code of Conduct][coc].
 
 ## <a name="question"></a> Got a Question or Problem?
 
