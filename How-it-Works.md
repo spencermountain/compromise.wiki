@@ -1,21 +1,25 @@
-# Welcome
+`compromise` is a rule-based 'brill-inspired' nlp-kit, that usually chooses the non-fancy solutions.
+There is no neural-nets or complex statistics.
 
-Here we keep some simple explanations of how the functionality in `nlp_compromise` is implemented, for anyone who is curious about it but don't know the language, or any other reason.
+ok i'll admit it,
+<div align="center">
+  <b>
+    IT'S REGEX ALL THE WAY DOWN
+  </b>
+</div>
 
-## Part of Speech Tagging
+first- up,
+* [Lexicon](./Lexicon) because file-size is huge a constraint, we ship the lexicon in a very reduced format, then build it up into all of the conjugations, inflections, and random forms of each term.
+then when we get a piece of text, as input:
+* [Tokenization](./Tokenization) into sentences, and their terms. It's always an array-of-arrays now.
+then,
+* [Normalization](./Normalization) of each term into a computer-likeable, cleaned-up form (non-destructive)
+* [Part-of-Speech-Tagging](./Part-of-Speech-Tagging) then each sentence (or fragment) is tagged with parts-of-speech, or the role it plays in the sentence. This is a rather large process.
 
-The [brill-based](https://en.wikipedia.org/wiki/Brill_tagger) pos-tagger used in nlp_compromise briefly works as follows:
+the resulting format, named `Result` is then ready to be queried and messed with.
+* [Matching](./Match-syntax) - a subset of a Result is just a new Result object.
+* [Mutability](./mutability) - after each change, the `Result` class ships a reference to the original object, so that it may make changes to the original, like `.match('#Adjectives').append('really')`. To prevent this behaviour, call `.clone()`
 
-* **[[Lexicon]] lookup** for known-words and their most-frequent tag, like *'walk'*
-* **Suffix/Regex patterns** to identify unknown words, like *'All mimsy were the borogoves'*
-* **Sentence-level post-processing** to identify mis-identified terms, like *'walk the walk' (Verb the Noun)*
-* **[[Chunking|Tokenization]]** of neighbouring words, where appropriate
-* **Eventual fallback to Nouns** of unknown words, like *'lactobacillus'*
-it runs a few times, until settled. It's pretty quick.
-you can view the high-level source [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/sentence/pos/tagger.js#L52).
+the declared-subsets, like `.people()`, or `.clauses()` are just wrappers around very careful `.match()` expressions.
 
-Some tags in nlp_comp are also classes, with ad-hoc methods to extend `Term`.
-
-For example, when a term `t` becomes recognised as a Verb, it earns the method `t.conjugate()`.
-
-nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the tagset [here](https://github.com/nlp-compromise/compromise/blob/master/src/tags/tree.js)
+there we are. off you go!
