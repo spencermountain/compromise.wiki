@@ -1,7 +1,6 @@
 # Contributor Code of Conduct
-## Version 0.1a-nlp-compromise
 
-As contributors and maintainers of the NLP-Compromise project, we pledge to respect everyone who contributes by posting issues, updating documentation, submitting pull requests, providing feedback in comments, and any other activities.
+As contributors and maintainers of the `compromise` project, we pledge to respect everyone who contributes by posting issues, updating documentation, submitting pull requests, providing feedback in comments, and any other activities.
 
 Communication through any of NLP-Compromise's channels (GitHub, Slack, mailing lists, Google+, Twitter, etc.) must be constructive and never resort to personal attacks, trolling, public or private harassment, insults, or other unprofessional conduct.
 
