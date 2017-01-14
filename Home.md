@@ -1,28 +1,21 @@
-# NLP Compromise
 [![CodacyBadge](https://api.codacy.com/project/badge/grade/82cc8ebd98b64ed199d7be6021488062)](https://www.codacy.com/app/spencerkelly86/nlp_compromise)
 [![npm version](https://badge.fury.io/js/nlp_compromise.svg)](https://www.npmjs.com/package/nlp_compromise)
 [![downloads](https://img.shields.io/npm/dm/nlp_compromise.svg)](https://www.npmjs.com/package/nlp_compromise)
 
-**nlp_compromise** aims to make interpreting and manipulating written text as easy and straightforward as possible.
+**compromise** aims to make interpreting and manipulating written text as easy and straightforward as possible.
 
 It also works under the constraint of being a *single-file, immediate-use* web-library, for cases appropriate for the accuracy and trade-offs of standard rule-based NLP.
 
-Check it out on [cdnjs](https://cdnjs.com/libraries/nlp_compromise) or [npm](https://www.npmjs.com/package/nlp_compromise).
-
-nlp_compromise is a Javascript framework that provides a set of natural language analysis 
-and manipulation tools. It can give the base forms of words, their parts of speech, whether they are names of companies, 
+As a javascript framework, it provides a set of natural language analysis 
+and manipulation tools. It classify the words of a sentence into their parts of speech -  whether they are names of companies, 
 people, places, etc., normalize dates, times, and numeric quantities, and mark up the structure of sentences 
 in terms of phrases and word dependencies.
 
-Unlike most NLP programs that run on the server, nlp_compromise runs in a typical web-browser.
+Unlike most NLP programs that run on the server, compromise is small-enough to run in a website.
 
 ### Significant Characteristics
-* Minimized library size is less than 200KB
+* Minimized library size is approximately the size of jQuery (~200KB)
 * 86% alignment with [Penn Treebank Project](http://www.cis.upenn.edu/~treebank/)
-
-## Documentation
-* [Wiki](https://github.com/nlp-compromise/nlp_compromise/wiki)
-* [API](https://github.com/nlp-compromise/nlp_compromise/wiki/API)
 
 ## Development
 We try to make development with NLP Compromise as simple as possible. The information below 
@@ -32,36 +25,27 @@ should help to get you started developing with the library and/or contributing t
 
 * Javascript
 * NodeJS
-* Grunt
 * Babelify
 * Browserify
 * Tape
 * Tap-Spec
 
 ####Installing NodeJS
-We also use a number of node.js tools to initialize and test NLP-Compromise. 
+We also use a number of node.js tools to initialize, test and build NLP-Compromise. 
 You must have node.js and its package manager (npm) installed. You can get these tools from 
 [nodejs.org](http://nodejs.org/).
-
-####Installing Grunt
-To install Grunt, you must first download and install [NodeJS](http://nodejs.org/) (which includes npm). npm stands for node packaged modules and is a way to manage development dependencies through node.js.
-
-Then, from the command line:
-Install grunt-cli globally with ```npm install -g grunt-cli```.
-Navigate to the root /nlp_compromise/ directory, then run ```npm install```. npm will look at the package.json file and automatically install the necessary local dependencies listed there.
-When completed, you'll be able to run the various Grunt commands provided from the command line.
 
 ####Building NLP-Compromise
 [Once you have set up your environment](https://github.com/nlp-compromise/nlp_compromise/blob/master/CONTRIBUTING.MD), just run:
 
 ```
-grunt package
+npm run build
 ```
 
 ####Install with npm
 
 ```
-$ npm install nlp_compromise
+$ npm install compromise
 ```
 
 ####Javascript Import
@@ -74,13 +58,10 @@ let nlp = require('nlp_compromise');
 Once you have the project installed and referenced in a Javascript file, you can use the following
 code to see the project in action:
 ```javascript
-let nlp = require('nlp_compromise'); // or nlp = window.nlp_compromise
+let nlp = require('compromise'); // or nlp = window.nlp
 
-nlp.noun('dinosaur').pluralize();
-// 'dinosaurs'
-
-nlp.verb('speak').conjugate();
-// { past: 'spoke',
+nlp('speak').verbs().conjugate();
+// [{ past: 'spoke',
 //   infinitive: 'speak',
 //   gerund: 'speaking',
 //   actor: 'speaker',
@@ -89,27 +70,28 @@ nlp.verb('speak').conjugate();
 //   perfect: 'have spoken',
 //   pluperfect: 'had spoken',
 //   future_perfect: 'will have spoken'
-// }
+// }]
 
-nlp.statement('She sells seashells').negate().text()
+nlp('She sells seashells').sentences().toNegative().out('text')
 // 'She doesn't sell seashells'
 
-nlp.sentence('I fed the dog').replace('the [Noun]', 'the cat').text()
+nlp('I fed the dog').replace('the #Noun', 'the cat').out('text')
 // 'I fed the cat'
 
-nlp.text('Tony Hawk did a kickflip').people();
+nlp('Tony Hawk did a kickflip').people().data();
 // [ Person { text: 'Tony Hawk' ..} ]
 
-nlp.noun('vacuum').article();
+nlp('vacuum').nouns().article();
 // 'a'
 
-nlp.person('Tony Hawk').pronoun();
-// 'he'
+nlp('Tony Hawk').people().pronoun();
+// ['he']
 
-nlp.value('five hundred and sixty').number;
+nlp('five hundred and sixty').values().toNumber();
 // 560
 
-nlp.text(require('nlp-corpus').text.friends()).topics()//11 seasons of friends
+var transcript = require('nlp-corpus').friends().random()
+nlp(transcript).topics().out('freq')//11 seasons of friends
 // [ { count: 2523, text: 'ross' },
 //   { count: 1922, text: 'joey' },
 //   { count: 1876, text: 'god' },
@@ -120,20 +102,17 @@ nlp.text(require('nlp-corpus').text.friends()).topics()//11 seasons of friends
 ####Running tests
 To execute all unit tests, use:
 
-    grunt test:unit
+    npm run test
 
-To execute end-to-end (e2e) tests, use:
+To execute client-side tests, use:
 
-    grunt package
-    grunt test:e2e
-
-To learn more about the grunt tasks, run `grunt --help`
+    npm run testbrowser
 
 ####Deployment
-To deploy NLP-Compromise, simply link to the project's CDN library
+To deploy compromise, simply link to the project's CDN library
 
 ```
-<script src="https://unpkg.com/nlp_compromise@latest/builds/nlp_compromise.min.js"></script>
+<script src="https://unpkg.com/compromise@latest/builds/compromise.min.js"></script>
 ```
 ####Continuous Integration
 
@@ -154,7 +133,7 @@ Please read [CONTRIBUTING.md](https://github.com/nlp-compromise/nlp_compromise/w
 
 ##Authors
 
-* **Spencer Kelly** - *Initial work* - [SpencerMountain](https://github.com/spencermountain)
+* **Spencer Kelly** -[SpencerMountain](https://github.com/spencermountain)
 
 See also the list of [contributors](https://github.com/nlp-compromise/nlp_compromise/graphs/contributors) who participated in this project.
 
