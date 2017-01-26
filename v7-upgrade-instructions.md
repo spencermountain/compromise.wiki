@@ -1,31 +1,36 @@
-#:dancer: v7!  :heart: 
+# v7! :dancer:
 
 version 7 is our biggest and most-needed change to this library. It's a many-fold-rewrite to the existing api, beginning November 2016, and consisting of 700 commits.
 
-```bash
-npm install compromise
-```
 basically:
 ```javascript
 nlp(myText, myLexicon).mySubset().aSubsetFn().out(myOutput)
 ```
+the idea is to make it simple to 1) *reach-in*, 2) make a change, 3) render your output. 
 ```javascript
-var r = nlp('The api is stable.', {})
+var r = nlp(`Finally, the api is stable.`, {})
+//grab a subset and make a transformation..
 r.nouns().toUpperCase()
+//call a subset-specific method
 r.sentences().toExclamation()
-r.out('Text')
-//"The API is stable!"
+//output the new thing as whatever
+r.out('text')
+//"Finally, the API is stable!"
 ```
 
-major takeaways:
-* library is now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
+## major takeaways:
+* it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
 * all functionality are now sentence/terms level, instead of the single-term-level
 * features a *regex-like* matching scheme for subsets + patterns
 * only one universal input, which is consistently tagged/parsed
 * structured behavior about consistent/dependent/conflicting POS tags
 
-####minor takeaways:
+#### minor takeaways:
 demands less working knowledge of internals + grammar :boom: clears-up some immutable/mutable ambiguities :boom: more playful and 'bottom up' :boom: easier adhoc match->tag flows :boom: more traceable decisions
+
+```bash
+npm install compromise
+```
 
 #so,
 ###no more `nlp.person(), nlp.value()...`
