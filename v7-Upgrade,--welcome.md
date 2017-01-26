@@ -1,5 +1,5 @@
 ### :man_dancing: 
-Version 7 is our biggest and most-needed change to this library. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
+**Version 7** is our biggest and most-needed change to this library. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
 
 It softens many edges in the original workflow, and offers a pretty fresh way of working and playing with english text in all forms.
 
@@ -7,7 +7,7 @@ basically:
 ```javascript
 nlp(myText, myLexicon).mySubset().aSubsetFn().out(myOutput)
 ```
-the idea is to make it simple to 1) *reach-in*, 2) make a change, 3) output any way. 
+the idea is to make it simple to **1) reach-in, 2) make a change, 3) output any way**. 
 ```javascript
 // give it your arbitrary text
 var r = nlp(`Finally, the api is stable.`, {})
