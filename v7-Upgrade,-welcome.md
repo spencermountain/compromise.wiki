@@ -5,12 +5,12 @@ It softens many edges in the original workflow, and offers a pretty fresh way of
 
 basically:
 ```javascript
-nlp(myText, myLexicon).mySubset().aSubsetFn().out(myOutput)
+nlp(myText).mySubset().subsetFn().out(myOutput)
 ```
-the idea is to make it simple to **1)** reach-in, **2)** make a change, **3)** output any way. 
+the idea is to make it simple to **1)** reach-in **2)** make a change **3)** output easily. 
 ```javascript
 // give it your arbitrary text
-var r = nlp(`Finally, the api is stable.`, {})
+var r = nlp(`Finally, the api is stable.`)
 
 //grab a subset and make a transformation..
 r.nouns().toUpperCase()
@@ -26,17 +26,17 @@ r.out('text')
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
 * all functions are now sentence/terms level, instead of single-term-level - **no more looping!**
-* includes a clever **regex-like** [matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns and templates
+* includes a clever [regex-like matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns and templates
 * easy-access to common text normalizations (contractions, punctuation, etc)
 * one universal input, which is now consistently tagged/parsed
-* lucid *consistent/dependent/conflicting* POS-tag logic
+* smarter *dependent/consistent/conflicting* POS-tag logic
 
 #### minor takeaways:
 demands less working knowledge of internals + grammar :boom:
 
 no longer fusses with lumping/splitting of neighbouring terms :boom:
 
-more playful and 'bottom up' api :boom:
+more playful and 'bottom up' design :boom:
 
 easier matching of ad-hoc templates :boom:
 
@@ -46,7 +46,7 @@ cuter debugging and traceable decision-making:boom:
 npm install compromise
 ```
 
-## Words live in groups
+## Words live as groups
 Instead of single `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect any list of terms, just as easy as acting on a single term.
 
 ( ie. one word is now just a list of words, of length 1. )
