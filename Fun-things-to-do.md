@@ -1,11 +1,9 @@
+lots of work to do:
 
-Support parsing/conversion of roman numerals
+* Support parsing/conversion of roman numerals
 
+* automatic redaction of people/places/addresses etc
 
-automatic redaction of people/places/addresses etc
+* support a syllable parsing/output format
 
-
-support a syllable parsing/output format
-
-
-front-end text highlighting element/component
+* front-end text highlighting element/component
