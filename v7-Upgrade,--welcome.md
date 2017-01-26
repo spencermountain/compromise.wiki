@@ -25,30 +25,35 @@ r.out('text')
 
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
-* all functions are now sentence/terms level, instead of single-term-level - *no more looping!*
-* includes a clever *regex-like* matching scheme for subsets + patterns
+* all functions are now sentence/terms level, instead of single-term-level - **no more looping!**
+* includes a clever **regex-like** [matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns and templates
+* easy-access to common text normalizations (contractions, punctuation, etc)
 * one universal input, which is now consistently tagged/parsed
-* more-structured consistent/dependent/conflicting POS-tag logic
+* lucid *consistent/dependent/conflicting* POS-tag logic
 
 #### minor takeaways:
 demands less working knowledge of internals + grammar :boom:
 
+no longer any lumping/splitting of neighbouring terms :boom:
+
 clears-up some immutable/mutable ambiguities :boom:
 
-more playful and 'bottom up' :boom:
+more playful and 'bottom up' api :boom:
 
-easier adhoc match->tag flows :boom:
+easier matching of ad-hoc templates :boom:
 
-more easily-traceable bugs:boom:
+cuter debugging and traceable decision-making:boom:
 
 ```bash
 npm install compromise
 ```
 
-###no more `nlp.person(), nlp.value()...`
-**every input** will now be pos-tagged, and automatically supplied the appropriate methods of each term.
+##no more `nlp.person(), nlp.value()...`
+**every input** will now be pos-tagged, and supplied the appropriate methods for each sequence.
 ```javascript
-nlp('five years old').values().toNumber().all().out('text')
+let r= nlp('five years old')
+r.values().toNumber()
+r.out('text')
 // '5 years old'
 ```
 if you don't trust this, you can co-erce the POS:
@@ -57,12 +62,12 @@ nlp('john is cool').tagAs('Noun').toPlural().out('text')
 //john is cools
 ```
 
-###the sentence is what matters
+##the sentence is what matters
 Instead of `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect a list of terms, just as easy as acting on a single term.
 
 ... One word is now just a list of words, of length 1.
 
-The idea is that now you can work on **arbitrary** text without **arbitrary** `nlp_compromise` choices getting in the way:
+The idea is that now you can work on **arbitrary** text without **arbitrary** `compromise` choices getting in the way:
 ```javascript
 r= nlp('singing').verbs().toPastTense()
 // sang
