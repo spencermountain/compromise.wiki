@@ -7,7 +7,7 @@ basically:
 ```javascript
 nlp(myText, myLexicon).mySubset().aSubsetFn().out(myOutput)
 ```
-the idea is to make it simple to **1) reach-in, 2) make a change, 3) output any way**. 
+the idea is to make it simple to **1)** reach-in, **2)** make a change, **3)** output any way. 
 ```javascript
 // give it your arbitrary text
 var r = nlp(`Finally, the api is stable.`, {})
@@ -34,9 +34,7 @@ r.out('text')
 #### minor takeaways:
 demands less working knowledge of internals + grammar :boom:
 
-no longer any lumping/splitting of neighbouring terms :boom:
-
-clears-up some immutable/mutable ambiguities :boom:
+no longer fusses with lumping/splitting of neighbouring terms :boom:
 
 more playful and 'bottom up' api :boom:
 
@@ -46,6 +44,23 @@ cuter debugging and traceable decision-making:boom:
 
 ```bash
 npm install compromise
+```
+
+##words are social
+Instead of single `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect any list of terms, just as easy as acting on a single term.
+
+( ie. one word is now just a list of words, of length 1. )
+
+This way, you can work on *arbitrary* text without *arbitrary* `compromise` choices getting in the way:
+```javascript
+r= nlp('singing').verbs().toPastTense()
+// sang
+
+r= nlp('would have been singing').verbs().toPastTense()
+// would have sang
+
+r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
+//[is, was]
 ```
 
 ##no more `nlp.person(), nlp.value()...`
@@ -62,23 +77,6 @@ nlp('john is cool').tagAs('Noun').toPlural().out('text')
 //john is cools
 ```
 
-##the sentence is what matters
-Instead of `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect a list of terms, just as easy as acting on a single term.
-
-... One word is now just a list of words, of length 1.
-
-The idea is that now you can work on *arbitrary* text without *arbitrary* `compromise` choices getting in the way:
-```javascript
-r= nlp('singing').verbs().toPastTense()
-// sang
-
-r= nlp('would have been singing').verbs().toPastTense()
-// would have sang
-
-r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
-//[is, was]
-```
-
 ##Match/subset-lookup `.match()`
 see [match syntax](https://github.com/nlp-compromise/compromise/wiki/Match-syntax)
 ```javascript
@@ -87,13 +85,13 @@ nlp('john is cool and jane is nice').match('#Person is').out('array')
 ```
 more functionality:
 ```javascript
-nlp('john is cool and jane is nice').matchOne('#Person is').out('array')
-//[ 'john is']
 nlp('john is cool and jane is nice').not('#Person is').out('array')
 //[ 'cool', 'nice']
+nlp('john is cool and jane is nice').matchOne('#Person is').out('array')
+//[ 'john is']
 ```
 
-##outing, return, output `.out()`
+## output
 ```javascript
 nlp('John is cool').out('normal');
 nlp('John is cool').out('text');
