@@ -1,116 +1,88 @@
-#new v7 API proposal! :heart::heart::heart:
-```javascript
-nlp('', {}).to(myTransform).render(myOutput)
+#v7!  :heart: :dancer:
 
-nlp('This is experimental.', {}).to('Exclamation').render('Text')
-//"This is experimental!"
+version 7 is our biggest and most-needed change to this library. It's a many-fold-rewrite to the existing api, beginning November 2016, and consisting of 700 commits.
 
-nlp('washing machine', {}).to('Noun').to('Plural').render('Html')
-//<span class="Noun Plural"/>washing&nbsp;machines</span>
-
-nlp("It's really   good ", {}).to('PastTense').to('StripAdverbs').render('Normalized')
-//it was good.
-
-nlp("two tbsp of sugar", {}).info('Values')[0].unit
-//tablespoon
+```bash
+npm install compromise
 ```
 
-###Reasoning:
-* clears-up immutable/mutable ambiguity
-* requires less working knowledge of internals
-* supports no-install 'first-class' scripting/plugins
-* less-surprising return values
-* avoids re-parsing problems in pos-specific methods like `nlp.value()`
+```javascript
+nlp(myText, myLexicon).mySubset().out(myOutput)
 
+var r = nlp('The api is stable.', {})
+r.nouns().toUpperCase()
+r.toExclamation()
+r.out('Text')
+//"The API is stable!"
+```
+
+major takeaways:
+* library is now called just `compromise`
+* all functions are now sentence-level, instead of the term-level
+* a *regex-like* matching scheme for subsets + patterns
+* only one universal input, which is consistently tagged/parsed
+* structured behavior about consistent/dependent/conflicting POS tags
+
+
+minor takeaways:
+requires less working knowledge of internals + grammar - clears-up some immutable/mutable ambiguities - 
+more playful and 'bottom up' functionality
+
+#so,
 ###no more `nlp.person(), nlp.value()...`
 **every input** will now be pos-tagged, and automatically supplied the appropriate methods of each term.
 * if you don't trust this, you can co-erce the POS:
 ```javascript
-nlp('john is cool').to('Noun').to('plural').render('text')
+nlp('john is cool').tagAs('Noun').toPlural().out('text')
 //john is cools
 ```
-* some conditional logic for applying appropriate transformation, like
-```javascript
-nlp('doctor').to('plural').render('text')
-//doctors
-nlp('we went to the doctor to visit.').to('plural').render('text')
-//he went to the doctors to visit.
-```
 
+###the sentence what matters
 Instead of `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect a list of terms, just as easy as acting on a single term.
 
-One word is now just a list of words, of length 1.
+... One word is now just a list of words, of length 1.
 
 The idea is that now you can work on **arbitrary** text without **arbitrary** `nlp_compromise` choices getting in the way:
 ```javascript
-r= nlp('singing').conjugate()
-//valid
+r= nlp('singing').verbs().toPastTense()
+// sang
 
-r= nlp('would have been singing').conjugate()
-//valid
+r= nlp('would have been singing').verbs().toPastTense()
+// would have sang
 
-r= nlp('john was singing').conjugate()
-//valid
-
-r= nlp('john was singing. Sara was singing.').conjugate()
-//valid
+r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
+//[is, was]
 ```
 #API
-##Change/Transform `.render()`
-```javascript
-nlp('john is cool').render('PastTense');
-
-nlp('john is cool').render('Question');
-
-nlp('john is cool').render(myTransform);
-```
-They alone should transform/mutate the state. These methods all return `this`.
-
-##Query `.info()`
-```javascript
-nlp('john is cool').info(ngramsFn);
-//['john is', 'is cool'...]
-nlp('john is cool').info('verbs');
-//[Term="is"]
-nlp('john is cool').info('people');
-//[Person="john"]
-```
-##Yes/No info `.is()`
-```javascript
-nlp('john is cool').is('Question');
-//false
-nlp('kick').is('Verb');
-//true
-nlp('oh, great new api.').is(mySarcasmDetector);
-//true
-```
-
 
 ##Match/subset-lookup `.match()`
+see [match syntax](https://github.com/nlp-compromise/compromise/wiki/Match-syntax)
 ```javascript
-nlp('john is cool and jane is nice').match('[Person] is');
-// [Terms[], Terms[]]
+nlp('john is cool and jane is nice').match('#Person is').out('array')
+//[ 'john is', 'jane is']
 ```
-not sure how to handle, and represent these subsets of sentences
-
-
-##Conditional transforms? `.if()`
-like `.is()`. but somehow disables subsequent transformations
+more functionality:
 ```javascript
-//and maybe this?
-nlp('john is cool').if('Statement').to('Negative');
-//'john is not cool'
-nlp('john is cool').if('Copula').to('PastTense');
-//'john was cool'
+nlp('john is cool and jane is nice').matchOne('#Person is').out('array')
+//[ 'john is']
+nlp('john is cool and jane is nice').not('#Person is').out('array')
+//[ 'cool', 'nice']
 ```
 
-##rendering, return, output `.render()`
+##outing, return, output `.out()`
 ```javascript
-nlp('John is cool').render('normal');
-nlp('John is cool').render('text');
-nlp('John is cool').render('html');
+nlp('John is cool').out('normal');
+nlp('John is cool').out('text');
+nlp('John is cool').out('html');
 //also allows a cleaner, less-crowded result
-nlp('John is cool').render('json');
+nlp('John is cool').out('json');
 //and adhoc-scripting
-nlp('John is cool').render(myFunction);
+nlp('John is cool').out(myFunction);
 ```
+
+
+to see all the new features, see [compromise.cool/demos](http://compromise.cool/demos)
+
+a huge thank you to our [45! contributors](https://github.com/nlp-compromise/compromise/graphs/contributors) to the work.
+
+for low-hanging fruit, checkout [our todo list](https://github.com/nlp-compromise/compromise/wiki/Fun-things-to-try)
