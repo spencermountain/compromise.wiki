@@ -11,3 +11,5 @@ lots of work to do:
 * front-end text highlighting element/component
 
 * conversion between units - `.temperatures().toCelcius()`
+
+* formality/jargon/readability measurement and conversion
