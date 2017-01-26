@@ -1,13 +1,13 @@
 ### :man_dancing: 
-**Version 7** is our biggest and most-needed change to this library. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
+**Version 7** is our biggest and most-needed change ever. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
 
-It softens many edges in the original workflow, and offers a pretty fresh way of working and playing with english text in all forms.
+It softens many edges in the original workflow, and offers a pretty-fresh way of working with english text in a playful and liberal way.
 
 basically:
 ```javascript
 nlp(myText).mySubset().subsetFn().out(myOutput)
 ```
-the idea is to make it simple to **1)** reach-in **2)** make a change **3)** output easily. 
+the idea is to make it simple to **1)** reach-in **2)** make a change **3)** output simply. 
 ```javascript
 // give it your arbitrary text
 var r = nlp(`Finally, the api is stable.`)
@@ -25,11 +25,11 @@ r.out('text')
 
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
-* all functions are now sentence/terms level, instead of single-term-level - **no more looping!**
-* includes a clever [regex-like matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns and templates
-* easy-access to common text normalizations (contractions, punctuation, etc)
-* one universal input, which is now consistently tagged/parsed
-* smarter *dependent/consistent/conflicting* POS-tag logic
+* all methods no work with terms, instead of a one-off term. - **no more looping!**
+* includes a clever [regex-like matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns
+* easy-access to common text treatments (contractions, punctuation, etc)
+* one universal input, consistently tagged + parsed
+* smarter **dependent/consistent/conflicting** POS-tag logic
 
 #### minor takeaways:
 demands less working knowledge of internals + grammar :boom:
