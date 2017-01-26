@@ -1,7 +1,7 @@
 ### :man_dancing: 
-**Version 7** is our biggest and most-needed change ever. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
+**Version 7** is a very-exciting and very-needed change to the library. It's a many-times-rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
 
-It softens many edges in the original workflow, and offers a pretty-fresh way of working with english text in a playful and liberal way.
+It softens many edges in the original workflow, and offers a pretty-fresh way of working with english text in a  casual and liberal way.
 
 basically:
 ```javascript
