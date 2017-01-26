@@ -1,4 +1,4 @@
-:dancer: #v7!  :heart: 
+#:dancer: v7!  :heart: 
 
 version 7 is our biggest and most-needed change to this library. It's a many-fold-rewrite to the existing api, beginning November 2016, and consisting of 700 commits.
 
@@ -25,18 +25,22 @@ major takeaways:
 * structured behavior about consistent/dependent/conflicting POS tags
 
 ####minor takeaways:
-demands less working knowledge of internals + grammar  :boom: clears-up some immutable/mutable ambiguities :boom: more playful and 'bottom up' functionality
+demands less working knowledge of internals + grammar :boom: clears-up some immutable/mutable ambiguities :boom: more playful and 'bottom up' :boom: easier adhoc match->tag flows :boom: more traceable decisions
 
 #so,
 ###no more `nlp.person(), nlp.value()...`
 **every input** will now be pos-tagged, and automatically supplied the appropriate methods of each term.
-* if you don't trust this, you can co-erce the POS:
+```javascript
+nlp('five years old').values().toNumber().all().out('text')
+// '5 years old'
+```
+if you don't trust this, you can co-erce the POS:
 ```javascript
 nlp('john is cool').tagAs('Noun').toPlural().out('text')
 //john is cools
 ```
 
-###the sentence what matters
+###the sentence is what matters
 Instead of `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect a list of terms, just as easy as acting on a single term.
 
 ... One word is now just a list of words, of length 1.
@@ -52,7 +56,6 @@ r= nlp('would have been singing').verbs().toPastTense()
 r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
 //[is, was]
 ```
-#API
 
 ##Match/subset-lookup `.match()`
 see [match syntax](https://github.com/nlp-compromise/compromise/wiki/Match-syntax)
