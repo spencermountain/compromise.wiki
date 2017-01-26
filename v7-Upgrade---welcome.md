@@ -1,13 +1,14 @@
-# v7! :dancer:
+#:dancer: v7! :dancer:
 
-version 7 is our biggest and most-needed change to this library. It's a many-fold-rewrite to the existing api, beginning November 2016, and consisting of 700 commits.
+version 7 is our biggest and most-needed change to this library. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. It softens many corners in the original workflow, and offers a pretty-fun fresh way of working and playing with english text in all forms.
 
 basically:
 ```javascript
 nlp(myText, myLexicon).mySubset().aSubsetFn().out(myOutput)
 ```
-the idea is to make it simple to 1) *reach-in*, 2) make a change, 3) render your output. 
+the idea is to make it simple to 1) *reach-in*, 2) make a change, 3) output any way. 
 ```javascript
+// give it text to structure, parse + interpret
 var r = nlp(`Finally, the api is stable.`, {})
 //grab a subset and make a transformation..
 r.nouns().toUpperCase()
