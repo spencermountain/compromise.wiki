@@ -1,6 +1,7 @@
+### :man_dancing: 
 Version 7 is our biggest and most-needed change to this library. It's a many-fold rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
 
-It softens many corners in the original workflow, and offers a pretty fresh way of working and playing with english text in all forms.
+It softens many edges in the original workflow, and offers a pretty fresh way of working and playing with english text in all forms.
 
 basically:
 ```javascript
@@ -24,19 +25,26 @@ r.out('text')
 
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
-* all functionality are now sentence/terms level, instead of the single-term-level
-* features a *regex-like* matching scheme for subsets + patterns
-* only one universal input, which is consistently tagged/parsed
-* structured behavior about consistent/dependent/conflicting POS tags
+* all functions are now sentence/terms level, instead of single-term-level - *no more looping!*
+* includes a clever *regex-like* matching scheme for subsets + patterns
+* one universal input, which is now consistently tagged/parsed
+* more-structured consistent/dependent/conflicting POS-tag logic
 
 #### minor takeaways:
-demands less working knowledge of internals + grammar :boom: clears-up some immutable/mutable ambiguities :boom: more playful and 'bottom up' :boom: easier adhoc match->tag flows :boom: more traceable decisions
+demands less working knowledge of internals + grammar :boom:
+
+clears-up some immutable/mutable ambiguities :boom:
+
+more playful and 'bottom up' :boom:
+
+easier adhoc match->tag flows :boom:
+
+more easily-traceable bugs:boom:
 
 ```bash
 npm install compromise
 ```
 
-#so,
 ###no more `nlp.person(), nlp.value()...`
 **every input** will now be pos-tagged, and automatically supplied the appropriate methods of each term.
 ```javascript
