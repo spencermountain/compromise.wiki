@@ -46,7 +46,7 @@ cuter debugging and traceable decision-making:boom:
 npm install compromise
 ```
 
-##words are social
+## Words live in groups
 Instead of single `Term` objects having the methods & tooling, the library now hoists all this functionality to the main API, so you can filter-down, act-upon, and inspect any list of terms, just as easy as acting on a single term.
 
 ( ie. one word is now just a list of words, of length 1. )
@@ -73,7 +73,7 @@ r.out('text')
 ```
 if you don't trust this, you can co-erce the POS:
 ```javascript
-nlp('john is cool').tagAs('Noun').toPlural().out('text')
+nlp('john is cool').tagAs('Noun').nouns().toPlural().out('text')
 //john is cools
 ```
 
