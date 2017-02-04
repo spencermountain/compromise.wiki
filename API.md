@@ -196,7 +196,7 @@ nlp.text("Tony Danza sells sea-shells").terms().length
 
 ### Contractions
 ```javascript
-let t = nlp.text(`i'll be there`);
+const t = nlp.text(`i'll be there`);
 t.text()
 // "i'll be there"
 t.contractions.expand();
@@ -207,7 +207,7 @@ t.text()
 ### Normalization
 nlp_compromise is useful for reducing/normalizing text to specific levels:
 ```javascript
-let t = nlp.text(`Dr. John Smith is   five feet tall.`);
+const t = nlp.text(`Dr. John Smith is   five feet tall.`);
 t.text()
 // "Dr. John Smith is   five feet tall."
 t.normal()
@@ -224,7 +224,7 @@ if you'd like to reduce things even further, `.strip_conditions()` may be helpfu
 
 ### Named-Entity Recognition
 ```javascript
-let str="Oo-ee-oo I look just like Buddy Holly. Oh-oh, and you're Mary Tyler Moore"
+const str="Oo-ee-oo I look just like Buddy Holly. Oh-oh, and you're Mary Tyler Moore"
 nlp.text(str).topics()
 // [ { count: 1, text: 'mary tyler moore' },
 //   { count: 1, text: 'buddy holly' }
