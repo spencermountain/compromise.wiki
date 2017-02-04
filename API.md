@@ -257,11 +257,11 @@ you can pass in your own lexicon, or an augmented version
 
 ```javascript
  // fetch the current one
- let lexicon = nlp.lexicon()
+ const lexicon = nlp.lexicon()
  // augment it with a *lowercase* string (it won't catch it if capitalized - ex 'Apple')
  lexicon["apple"] = "Person"
  // use it for the pos-tagging
- let s = nlp.sentence('apple', {lexicon:lexicon});
+ const s = nlp.sentence('apple', {lexicon:lexicon});
  console.log(s.tags());
  // ['Person']
 ```
