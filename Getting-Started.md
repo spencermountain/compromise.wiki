@@ -3,7 +3,7 @@ it will work easily on server and client sides:
 ###Client-side
 ```html
 <html>
-  <script src="https://unpkg.com/nlp_compromise@latest/builds/nlp_compromise.min.js"></script>
+  <script src="https://unpkg.com/compromise/builds/compromise.min.js"></script>
   <script>
     var t = window.nlp('dinosaur').nouns().toPlural()
     alert(t.out('text'))
