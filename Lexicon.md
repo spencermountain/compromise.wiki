@@ -17,7 +17,7 @@ the lexicon is built to be dynamically updated and changed, to fit your particul
 The keys in the lexicon should be [normalized](./Normalization) terms, (in lowercase), and the values map to the new Part-of-Speech.
 
 ```javascript
-let s = nlp('apples are nice', {'Person'}); // use the new lexicon for tagging
+let s = nlp('apple is nice', {apple:'Person'}); // use the new lexicon for tagging
 console.log(s.terms().data()); 
 // apples are now people => ['Person', 'Copula', 'Adjective']
 ```
