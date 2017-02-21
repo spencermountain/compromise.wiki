@@ -1,7 +1,8 @@
 The `nlp_compromise` lexicon is a javascript object containing a seed of known words, and their most likely part-of-speech.
 
 ```javascript
-nlp.lexicon() /* =>
+nlp.lexicon() 
+/*
 {
  nice: 'Adjective',
  walk: 'Infinitive'
