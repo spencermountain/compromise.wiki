@@ -1,12 +1,8 @@
 ### :man_dancing: 
 **Version 7** is a very-exciting and very-needed change to the library. It's a many-times-rewrite to the existing api, beginning November 2016, and consisting of 700 commits. 
 
-It softens many edges in the original workflow, and offers a pretty-fresh way of working with english text in a  casual and liberal way.
+It softens many edges in the original workflow, and offers a pretty-fresh way of working with english text.
 
-basically:
-```javascript
-nlp(myText).mySubset().subsetFn().out(myOutput)
-```
 the idea is to make it simple to **1)** reach-in **2)** make a change **3)** output simply. 
 ```javascript
 // give it your arbitrary text
@@ -22,7 +18,10 @@ r.sentences().toExclamation()
 r.out('text')
 //"Finally, the API is stable!"
 ```
-
+in short:
+```javascript
+nlp(myText).mySubset().subsetFn().out(myOutput)
+```
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
 * all methods no work with terms, instead of a one-off term. - **no more looping!**
@@ -60,7 +59,7 @@ r= nlp('would have been singing').verbs().toPastTense()
 // would have sang
 
 r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
-//[is, was]
+//[was, was]
 ```
 
 ##no more `nlp.person(), nlp.value()...`
@@ -96,9 +95,9 @@ nlp('john is cool and jane is nice').matchOne('#Person is').out('array')
 nlp('John is cool').out('normal');
 nlp('John is cool').out('text');
 nlp('John is cool').out('html');
-//also allows a cleaner, less-crowded result
-nlp('John is cool').out('json');
-//and adhoc-scripting
+//show part-of-speech tags, etc
+nlp('John is cool').out('terms');
+//and soon, adhoc-scripting
 nlp('John is cool').out(myFunction);
 ```
 
