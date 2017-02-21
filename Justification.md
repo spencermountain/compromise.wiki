@@ -1,4 +1,4 @@
-nlp_compromise is not the most accurate, or most clever nlp toolkit. It is though, pretty fun to use.
+`compromise` is not the most accurate, or most clever nlp toolkit. It is though, pretty fun to use.
 
 [![Video](http://img.youtube.com/vi/WuPVS2tCg8s/0.jpg)](http://www.youtube.com/watch?v=WuPVS2tCg8s)
 
