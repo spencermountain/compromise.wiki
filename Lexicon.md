@@ -3,13 +3,11 @@ The `compromise` lexicon is a javascript object containing a seed of known words
 you can check it out here, it's pretty big.
 ```javascript
 nlp.lexicon() 
-/*
-{
- nice: 'Adjective',
- walk: 'Infinitive'
- ...
-} 
-*/
+//{
+//  nice: 'Adjective',
+//  walk: 'Infinitive'
+//  ...
+//} 
 ```
 It's built at runtime through conjugation and transformation of a [few seed datasets](https://github.com/nlp-compromise/compromise/tree/master/src/data).
 
