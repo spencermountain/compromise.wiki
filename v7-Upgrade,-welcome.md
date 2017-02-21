@@ -101,8 +101,9 @@ nlp('John is cool').out('terms');
 nlp('John is cool').out(myFunction);
 ```
 
-
 to see all the new features, see [compromise.cool/demos](http://compromise.cool/demos)
+
+for the full API, see [compromise.cool/docs](http://compromise.cool/docs)
 
 a huge thank you to our [45! contributors](https://github.com/nlp-compromise/compromise/graphs/contributors) to the work.
 
