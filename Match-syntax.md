@@ -86,3 +86,11 @@ An ending `$` character means 'must be at the end of the sentence'.
 let matches = nlp('John eats glue').match('eats glue$').out('text')
 //"eats glue"
 ```
+
+
+## Range
+you can specify a max, min number of wildcard terms, like this:
+```js
+str='homer j j j j simpson'
+nlp(str).match('homer {2,6} simpson').out()
+```
