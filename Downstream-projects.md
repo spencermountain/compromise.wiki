@@ -14,6 +14,7 @@
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
+* [Listmania](https://github.com/MichaelPaulukonis/listmania) - create horse-ebooks-like generated lists - [demo](https://leanstooneside.tumblr.com/)
 
 ## Natural Language Generation
 * [Malepropp](https://github.com/MichaelPaulukonis/malepropp)
