@@ -1,14 +1,5 @@
 The `compromise` lexicon is a javascript object containing a seed of known words, and their most common part-of-speech.
 
-you can check it out here, it's pretty big.
-```javascript
-nlp.lexicon() 
-//{
-//  nice: 'Adjective',
-//  walk: 'Infinitive'
-//  ...
-//} 
-```
 It's built at runtime through conjugation and transformation of a [few seed datasets](https://github.com/nlp-compromise/compromise/tree/master/src/data).
 
 It's not intended to be used independently, as it is been diffed with the word-suffix rules, as to not offer redundant classification.
