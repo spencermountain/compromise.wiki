@@ -7,7 +7,8 @@
 > *return a handy array of meta-data for this subset. Default subset is sentences, but it can be anything.*
 
 ```js
- ${generic[header][fn].example}
+ nlp('The stage was set for the Alan Parsons Project! Which I believe was some sort of hovercraft.').data()
+//[{normal:'the stage was set...'}]
 ```
 
 
@@ -16,7 +17,8 @@
 > *is the match empty or not*
 
 ```js
- ${generic[header][fn].example}
+ nlp('oh say can you see?').match('see').found
+//true
 ```
 
 
@@ -25,7 +27,8 @@
 > *zooms-out from a subset back to the whole input*
 
 ```js
- ${generic[header][fn].example}
+ nlp('this is yelling').verbs().toTitleCase().all().out()
+//this IS yelling
 ```
 
 
@@ -34,7 +37,7 @@
 > *pretty-print the current selection to the console*
 
 ```js
- ${generic[header][fn].example}
+ nlp('wayne’s world, party time, excellent- weeeyooweeeyoo!').debug().out()
 ```
 
 
@@ -43,7 +46,8 @@
 > *render parsed data as an output. supports `text`, `normal`, `array`, `html`, `grid`, `color`, `debug`*
 
 ```js
- ${generic[header][fn].example}
+ nlp('you might say there’s a little Uter in all of us').match('#Adjective uter').out('html')
+//<span><span class="nl-Adjective">little</span>&nbsp;<span class="nl-Person nl-FirstName">Uter</span></span>
 ```
 
 
@@ -52,7 +56,8 @@
 > *set before or after whitespace on each match*
 
 ```js
- ${generic[header][fn].example}
+ nlp('We like Roy! We like Roy!').whitespace.before('   ').out()
+//We like Roy!   We like Roy!
 ```
 
 
@@ -61,7 +66,8 @@
 > *transforms whitespace, case, punctuation, contractions and values, so that they are more standard and workable*
 
 ```js
- ${generic[header][fn].example}
+ nlp(' so... you like   DONUTS? have all the donuts in the WORLD!!!').normalize().sentences(0).out()
+//So you like donuts?
 ```
 
 
@@ -72,7 +78,8 @@
 > *copy the object, so changes no longer effect the original (make it ~immutable)*
 
 ```js
- ${generic[header][fn].example}
+ nlp('would somebody please think of the children').clone().toUpperCase().parent.out()
+//would somebody please think of the children
 ```
 
 
@@ -81,7 +88,8 @@
 > *how many individual matches in the result*
 
 ```js
- ${generic[header][fn].example}
+ nlp('jackie kennedy and aristotle onassis').people().length
+//2
 ```
 
 
@@ -90,7 +98,8 @@
 > *grab a subset of the results*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Homer, have you been eating that sandwich again?').terms().slice(0, 3).out()
+//Homer, have you
 ```
 
 
@@ -99,7 +108,8 @@
 > *set a new ordering for the sentences/results. Accepts `alphabetical`, `chronological`, `length`, `wordcount`, `frequency`*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Larry, Curly, and Moe').people().sort('alphabetical').out('array')
+//Curly, Larry, Moe
 ```
 
 
@@ -108,7 +118,8 @@
 > *combine two results into one*
 
 ```js
- ${generic[header][fn].example}
+ nlp('My name is Otto.').concat(nlp('i love to get blotto')).length()
+//2
 ```
 
 
@@ -117,7 +128,8 @@
 > *turn a list of results into one result*
 
 ```js
- ${generic[header][fn].example}
+ nlp('sex cauldron? I thought they closed that place down.').flatten().length()
+//1
 ```
 
 
@@ -128,7 +140,8 @@
 > *set the first letter of each term as a capital*
 
 ```js
- ${generic[header][fn].example}
+ nlp('jupiter, pluto and mars').nouns().toTitleCase().all().out()
+//Jupiter, Pluto and Mars.
 ```
 
 
@@ -137,7 +150,8 @@
 > *set all the letters as a capital*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Dental plan. Lisa needs braces.').match('dental .').toUpperCase().out()
+//DENTAL PLAN.
 ```
 
 
@@ -146,7 +160,8 @@
 > *set all the letters as a not-capital. Even acronyms and first-letters of sentences*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Careful! They’re RUFFLED!!').toLowerCase().out()
+//careful! they’re ruffled!!
 ```
 
 
@@ -155,7 +170,8 @@
 > *remove whitespace and titlecase the words*
 
 ```js
- ${generic[header][fn].example}
+ nlp('natural language processing').toCamelCase().out()
+//NaturalLanguageProcessing
 ```
 
 
@@ -166,7 +182,8 @@
 > *remove whitespace and add a hyphenate between the words*
 
 ```js
- ${generic[header][fn].example}
+ nlp('natural language processing').hyphenate().out()
+//natural-language-processing
 ```
 
 
@@ -175,7 +192,8 @@
 > *remove hyphens and add normal whitespace between words*
 
 ```js
- ${generic[header][fn].example}
+ nlp('natural-language processing').dehyphenate().out()
+//natural language processing
 ```
 
 
@@ -186,7 +204,8 @@
 > *append a word (or words) before each match*
 
 ```js
- ${generic[header][fn].example}
+ nlp('stupid flanders').match('flanders').insertBefore('sexy').all().out()
+//stupid sexy flanders
 ```
 
 
@@ -195,7 +214,8 @@
 > *append a word (or words) after each match*
 
 ```js
- ${generic[header][fn].example}
+ nlp('i know so many words').insertAfter('bigly').all().out()
+//i know so many words bigly
 ```
 
 
@@ -204,7 +224,8 @@
 > *insert a word or words at a known index (zero-based)*
 
 ```js
- ${generic[header][fn].example}
+ nlp('so you are from Africa?').insertAt(2, 'like,').all().out()
+//so you are like, from africa?
 ```
 
 
@@ -215,7 +236,8 @@
 > *turn the current selection into something else. Essentially just delete() -> insertAt().*
 
 ```js
- ${generic[header][fn].example}
+ nlp('it was the worst of times').match('worst').replaceWith('blurst').all().out()
+//it was the blurst of times
 ```
 
 
@@ -224,7 +246,8 @@
 > *turn a new selection into something else. Essentially just match() -> delete() -> insertAt().*
 
 ```js
- ${generic[header][fn].example}
+ nlp('trust me folks, big league.').replace('big league','bigly').all().out()
+//trust me folks, bigly.
 ```
 
 
@@ -233,7 +256,8 @@
 > *remove a match from the Text permanently. For a temporary filter, see `.not()`*
 
 ```js
- ${generic[header][fn].example}
+ nlp('you don’t win friends with salad').delete('do not').out()
+//you win friends with salad
 ```
 
 
@@ -245,7 +269,8 @@
 //github.com/nlp-compromise/compromise/wiki/Match-syntax)*
 
 ```js
- ${generic[header][fn].example}
+ nlp('we understand, we are from the land of chocolate.').match('land of #Noun').out()
+//land of chocolate
 ```
 
 
@@ -254,7 +279,8 @@
 > *return parts of the text that do not match. Like .match() but opposite.*
 
 ```js
- ${generic[header][fn].example}
+ nlp('wait, there’s a new mexico?').places().not('new').out()
+//mexico
 ```
 
 
@@ -263,7 +289,8 @@
 > *returns only the sets which contain this match. Like a Array.filter() method, for your results*
 
 ```js
- ${generic[header][fn].example}
+ nlp('We’re here, we’re clear, we don’t want anymore bears.').clauses().if('anymore').out()
+//we don't want anymore bears
 ```
 
 
@@ -272,7 +299,8 @@
 > *removes any sets that have this match*
 
 ```js
- ${generic[header][fn].example}
+ nlp('We’re here, we’re clear, we don’t want anymore bears.').clauses().ifNo('anymore').out()
+//We're here, we're clear,
 ```
 
 
@@ -283,7 +311,8 @@
 > *split matches into [before, match, after]*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Monorail...Once again! Monorail... Monorail!').splitOn('monorail').get(0).out()
+//Monorail
 ```
 
 
@@ -292,7 +321,8 @@
 > *split matches into [before,  match + after]*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Monorail...Once again! Monorail... Monorail!').splitBefore('monorail').get(0).out()
+//Monorail...Once again!
 ```
 
 
@@ -301,7 +331,8 @@
 > *split matches into [before + match,  after]*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Monorail...Once again! Monorail... Monorail!').splitAfter('monorail').get(0).out()
+//Monorail
 ```
 
 
@@ -312,7 +343,8 @@
 > *set a particular interpretation for these terms. Can tag your match as anything. Supported tags do dependency/conflict logic.*
 
 ```js
- ${generic[header][fn].example}
+ nlp('Michael Apple ate a delicious apple.').match('#FirstName apple').tag('Person').people().out()
+//Michael Apple
 ```
 
 
@@ -321,7 +353,8 @@
 > *remove a particular tag for all these terms.*
 
 ```js
- ${generic[header][fn].example}
+ nlp('they made a catch & scored a run').match(['run','catch']).unTag('#Verb').nouns().out('array')
+//catch, run
 ```
 
 
@@ -330,7 +363,8 @@
 > *return only terms that have no conflicts with this tag*
 
 ```js
- ${generic[header][fn].example}
+ nlp('it’s fusilli jerry!').canBe('Person').out()
+//fusilli jerry
 ```
 
 #subset methods
@@ -343,7 +377,8 @@
 > *return a handy array of meta-data for this the contractions in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp(' I’d like to request seventeen dollars for a push broom rebristling').contractions().data()
+//[{text:'I'd'}]
 ```
 
 
@@ -352,7 +387,8 @@
 > *turn `didn't` into `did not`, etc*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('He’s the greatest guy in history').contractions().expand().out('')
+//He is
 ```
 
 
@@ -361,7 +397,8 @@
 > *turn did not into didn't, etc.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('He is about to hit a chestnut tree').contractions().contract().out('')
+//He's
 ```
 
 
@@ -370,7 +407,8 @@
 > *show only the contractions that are currently contracted -eg. `i'll` but not `i will`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Lisa, I’d like to buy your rock.').contractions().contracted().out('')
+//I'd
 ```
 
 
@@ -379,7 +417,8 @@
 > *show only the contractions that are currently not contracted -eg. `he would` but not `he'd`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Lisa, I would like to buy your rock.').contractions().expanded().out('')
+//I would
 ```
 
 
@@ -390,7 +429,8 @@
 > *return an array of meta-data about the dates and times in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Finally, I just stopped caring. Luckily for me, it was 1980 and no one noticed.').dates().data()
+//[{text:'1980'}]
 ```
 
 
@@ -399,7 +439,8 @@
 > *turn 'Thurs' and 'Sept' into `Thursday` and `September`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('April, June, and Sept').dates().toShortForm().all().out()
+//Apr, Jun, and Sept
 ```
 
 
@@ -408,7 +449,8 @@
 > *turn `Thursday` and `September` into 'Thurs' and 'Sept'*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('April, June, and Sept').dates().toShortForm().all().out()
+//April, June, and September
 ```
 
 
@@ -419,7 +461,8 @@
 > *return a handy array of meta-data for the n-grams in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('love love me do.').ngrams().data()
+//[{text:'love', count:2, size:1}..]
 ```
 
 
@@ -428,7 +471,8 @@
 > *return only the ngrams of size 1*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('University of Toronto, in toronto').ngrams().unigrams(0).data()
+//[{normal:'toronto', count:2, size:1}]
 ```
 
 
@@ -437,7 +481,8 @@
 > *return only the ngrams of size 2*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('The University of Ryerson and University of Toronto, in toronto').ngrams().bigrams(0).data()
+//[{normal:'university of', count:2, size:2}]
 ```
 
 
@@ -446,7 +491,8 @@
 > *return only the ngrams of size 3*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('we like Roy! we like Roy!').ngrams().trigrams(0).data()
+//[{normal:'we like roy', count:2, size:3}]
 ```
 
 
@@ -455,7 +501,8 @@
 > *the default sort for ngrams - count, then size, then character length. (called by default)*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('i scream, you scream, we all scream for icecream.').ngrams().sort().first().out()
+//scream
 ```
 
 
@@ -466,7 +513,8 @@
 > *return a handy array of meta-data for the nouns in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Lunchlady Doris, have you got any grease?').nouns().data()
+//[{text:'Lunchlady Doris'}, {text:'grease'}]
 ```
 
 
@@ -475,7 +523,8 @@
 > *return only the plural nouns*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('All my life I’ve had one dream, to accomplish my many goals.').nouns().isPlural().out()
+//goals
 ```
 
 
@@ -484,7 +533,8 @@
 > *return only the nouns which can be plural (sometimes called 'countable' nouns)*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('bring joy to the air, water, earth, and sky.').nouns().hasPlural().length()
+//0
 ```
 
 
@@ -493,7 +543,8 @@
 > *transform singular nouns into their plural (inflected) forms*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('the purple dinosaur').nouns().toPlural().all().out()
+//the purple dinosaurs
 ```
 
 
@@ -502,7 +553,8 @@
 > *transform plural nouns into their singular forms*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('the king’s men').nouns().toSingular().out()
+//the king's man
 ```
 
 
@@ -513,7 +565,8 @@
 > *return a handy array of meta-data for the sentences in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('hi everybody! Hi Dr. Nick!').sentences().data().length
+//[{normal:'hi everybody'}, {normal:'hi dr nick'}]
 ```
 
 
@@ -522,7 +575,8 @@
 > *add a word (or words) at the beginning of these sentences, and move the sentnece's titlecase appropriately*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I know so many words.').sentences().prepend('believe me').out()
+//Believe me, I know so many words.
 ```
 
 
@@ -531,7 +585,8 @@
 > *add a word (or words) at the end of these sentences, and move the sentnece's punctuation appropriately*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I know so many words.').sentences().append('big league').out()
+//I know so many words big league.
 ```
 
 
@@ -540,7 +595,8 @@
 > *transform the sentences so that they are in the past tense*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I pay the Homer tax.').sentences().toPastTense().out()
+//I paid the Homer tax.
 ```
 
 
@@ -549,7 +605,8 @@
 > *transform the sentences so that they are in the present tense*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I paid the Homer tax.').sentences().toPresentTense().out()
+//I pay the Homer tax.
 ```
 
 
@@ -558,7 +615,8 @@
 > *transform the sentences so that they are in the future tense*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('That’s the home-owner tax.').sentences().toFutureTense().out()
+//That will be the home-owner tax
 ```
 
 
@@ -567,7 +625,8 @@
 > *turn the sentence negative, so that it means the opposite thing*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Now make like my pants, and split.').sentences(0).toNegative().out()
+//Now do not make like my pants, and split.
 ```
 
 
@@ -576,7 +635,8 @@
 > *if the sentence is negatively-stated, make it say the opposite thing*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('The goggles do nothing!').sentences().toPositive().out()
+//The goggles do everything!
 ```
 
 
@@ -585,7 +645,8 @@
 > *return only sentences that are passive-tense*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('you were saved by the bell').sentences().isPassive().out()
+//you were saved by the bell
 ```
 
 
@@ -594,7 +655,8 @@
 > *replace the sentence's end punctuation with an exclamation point*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('sweet balls of fire?').sentences().toExclamation().out()
+//sweet balls of fire!
 ```
 
 
@@ -603,7 +665,8 @@
 > *turn the sentence into a question*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Stupider like a fox.').sentences().toQuestion().out()
+//Stupider like a fox?
 ```
 
 
@@ -612,7 +675,8 @@
 > *turn the sentence into a statement. Replace it's end punctuation with a period*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Go out on a Tuesday? Who am I, Charlie Sheen?').sentences(0).toStatement().out()
+//Go out on a Tuesday. Who am I, Charlie Sheen?
 ```
 
 
@@ -623,7 +687,8 @@
 > *return a handy array of meta-data of people mentioned in the text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('The bong-rattling bass of Mel Schacher? The competent drum work of Don Brewer?').people().data()
+//[{text:' Mel Schacher'}, {text:'Don Brewer'}]
 ```
 
 
@@ -632,7 +697,8 @@
 > *find the pronoun used to refer to the person, or suggest one based on their inferred gender.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Tony Hawk did a 900').people().pronoun()
+//'he'
 ```
 
 
@@ -643,7 +709,8 @@
 > *return a handy array of meta-data for the numbers and values in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I’d like to request seventeen dollars for a push broom rebristling').values().data()
+//[{number:17, TextValue:{ Ordinal:'seventeenth'}, NumericValue:{ Ordinal:'17th'}} ]
 ```
 
 
@@ -652,7 +719,8 @@
 > *remove numbers that are also dates, like in 'June 5th 1999'.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('in 2016, I’m going to party like it’s on sale for $19.99.').values().noDates().length
+//1
 ```
 
 
@@ -661,7 +729,8 @@
 > *turn a written number like `five thousand five hundred` into it's numerical form, like `5500`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('ten things i hate about you').values().toNumber().all().out()
+//10 things i hate about you
 ```
 
 
@@ -670,7 +739,8 @@
 > *turn a number like `5,500` into it's textual form, like `five thousand five hundred`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('10 things i hate about you').values().toTextValue().all().out()
+//ten things i hate about you
 ```
 
 
@@ -679,7 +749,8 @@
 > *turn a number into numerical form, but with nice commas, like `5,500`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('five hundred sixty two thousand, four hundred and seven').values().toTextValue().all().out()
+//'562,407'
 ```
 
 
@@ -688,7 +759,8 @@
 > *turn `fifth` into `five`, and `5th` into `5`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('twenty-third of december').values().toCardinal().all().out()
+//23rd of december
 ```
 
 
@@ -697,7 +769,8 @@
 > *turn `five` into `fifth` and `5` into `5th`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('three strikes').values().toOrdinal().all().nouns().toSingular().all().out()
+//third strike
 ```
 
 
@@ -706,7 +779,8 @@
 > *return the actual javascript integers (or floats)*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('at the seven eleven').values().numbers()
+// [7, 11]
 ```
 
 
@@ -717,7 +791,9 @@
 > *return a handy array of meta-data for the verbs and their auxillaries in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('he will have been walking quickly').verbs().data()
+//[{verb:'walking', auxillary:'will have been', adverb:'quickly'}]
+
 ```
 
 
@@ -726,7 +802,9 @@
 > *which form of is the verb in currently? PastTense, PresentTense, Infinitive, etc*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('My cat’s breath smells like cat food').verbs().conjugation()
+//['PresentTense']
+
 ```
 
 
@@ -735,7 +813,9 @@
 > *blast-out all conjugated forms of these verbs*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('she walked the walk').verbs().conjugate()
+//[{Infinitive:'walk', ...}]
+
 ```
 
 
@@ -744,7 +824,9 @@
 > *return only the verbs that are singular, like 'is' but not 'are'*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('we were discussing Wittgenstein over a game of backgammon').verbs().isSingular().out('array')
+//[{text:'were discussing'}]
+
 ```
 
 
@@ -753,7 +835,9 @@
 > *return only the verbs that are plural, like 'are' but not 'is'*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('We were sitting in Barney’s car').verbs().isPlural().out('array')
+//[]
+
 ```
 
 
@@ -762,7 +846,9 @@
 > *return only the verbs that are not negative, like 'would sing' but not 'would not sing'*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Dear Miss Hoover, you have Lyme disease.').verbs().isNegative().length()
+    //1
+    
 ```
 
 
@@ -771,7 +857,9 @@
 > *return only the verbs that are negative, like 'would not sing' but not 'would sing'*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Dear Miss Hoover, you have Lyme disease.').verbs().isNegative().length()
+//0
+
 ```
 
 
@@ -780,7 +868,9 @@
 > *make the verbs mean the opposite thing - `walk`->`did not walk` etc*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Dear Miss Hoover, you have Lyme disease.').verbs().toNegative().out()
+//do not have
+
 ```
 
 
@@ -789,7 +879,9 @@
 > *if the verb is negative, make it not negative*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Dear Miss Hoover, you do not have Lyme disease').verbs().toPositive().out()
+//have
+
 ```
 
 
@@ -798,7 +890,9 @@
 > *turn the verb into past tense - `walk`->`walked` etc.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('It tastes like burning.').verbs().toPastTense().out()
+//tasted
+
 ```
 
 
@@ -807,7 +901,9 @@
 > *turn the verb into present tense - `walked`->`walks` etc.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('you ate the sandwich?').verbs().toPresentTense().out()
+//you eat the sandwich?
+
 ```
 
 
@@ -816,7 +912,8 @@
 > *turn the verb into future tense - `walked`->`will walk` etc.*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('I’m a furniture! ').verbs().toFutureTense().out()
+//will be
 ```
 
 
@@ -825,7 +922,8 @@
 > *conjugate the verb to its adjectival form - `walk`->`walkable`*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('strain').verbs().asAdjective()
+//strenuous
 ```
 
 
@@ -836,7 +934,8 @@
 > *return an array of meta-data for the acronyms in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('In the USA, the big CIA. The Bloods and the Crips, and the KKK.').acronyms().data()
+//[{text:'USA'...}]
 ```
 
 
@@ -847,7 +946,8 @@
 > *return an array of meta-data for the adjectives and their adverbs*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Guys, we have to assume our guns are useless. Throw them in the lake.').adjectives().data()
+//[{text:'useless'}]
 ```
 
 
@@ -858,7 +958,8 @@
 > *return an array of meta-data for the adverbs in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('truly, madly, deeply').adverbs().data()
+//[{text:'truly'...}]
 ```
 
 
@@ -869,7 +970,8 @@
 > *return an array of words split by sentence phrase (clause)*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('All right, Colossus, you’re free to go, but stay away from Death Mountain').clauses().data()
+//[{normal:'all right'}, {normal:'Colossus'}, {normal:'you're free to go'},]
 ```
 
 
@@ -880,7 +982,8 @@
 > *return an array of parsed hashtags used in the text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('oh, but where is the #anykey').hashTags().data()
+//[{normal:'anykey'}]
 ```
 
 
@@ -891,7 +994,8 @@
 > *return an array of subsequences beginning at the start of each sentence or match*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Who controls the British crown? Who keeps the metric system down?').startGrams().data()
+//[{normal:'who', size:1, count:2}...]
 ```
 
 
@@ -902,7 +1006,8 @@
 > *return an array of subsequences ending at the end of each sentence or match*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('you think that’s a knife? I’ll show you a knife.').endGrams().data()
+//[{normal:'knife', count:2, size:1}...]
 ```
 
 
@@ -913,7 +1018,8 @@
 > *return an array of named-organizations in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Your dreams may vary from those of Globex Corporation, its subsidiaries and shareholders.').organizations().data()
+//[{text:'Globex Corporation'}]
 ```
 
 
@@ -924,7 +1030,8 @@
 > *return an array of parsed phonenumbers in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Moe Sizlak. That’s right. I’m a surgeon. (800) 555-0000.').phoneNumbers().data()
+//[{text:'(800) 555-0000'}]
 ```
 
 
@@ -935,7 +1042,8 @@
 > *return an array of locations mentioned in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('you could still go to McGill, the Harvard of Canada!').places().data()
+//[{normal:'canada'}]
 ```
 
 
@@ -946,7 +1054,8 @@
 > *return an array of question sentences in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('are you saying boo, or boo-urns?').questions().data().length
+//1
 ```
 
 
@@ -957,7 +1066,8 @@
 > *return an array of meta-data with the parsed quoations*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('the he said "crazy like a fox!".').quotations().data().length
+//1
 ```
 
 
@@ -968,7 +1078,8 @@
 > *return an array of sentences that are not questions*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('i was saying boo-urns.').statements().data()
+//[{normal:'i was saying boo-urns'}]
 ```
 
 
@@ -979,7 +1090,8 @@
 > *split all words into individual results, and return their metadata*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('we should all be more like little Ruttiger').terms().data()
+//[{text:'we'}, {text:'should'}...]
 ```
 
 
@@ -990,7 +1102,8 @@
 > *return the people, places, and organizations of this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('Hey everybody, I’m lookin’ for Amanda Hugginkiss').topics().data()
+//[{text:'Amanda Hugginkiss'}]
 ```
 
 
@@ -1001,7 +1114,8 @@
 > *return an array of urls mentioned in this text*
 
 ```js
- ${subsets[header][fn].example}
+ nlp('👏 http://simpsons.wikia.com').urls().data()
+//[{text:'http://simpsons.wikia.com'}]
 ```
 
 
