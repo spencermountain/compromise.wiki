@@ -1,14 +1,20 @@
-One of the sly parts of `compromise` is that some methods create a new `Result` object, and some mutate the original.
+`compromise` was built to make both editing and matching of text documents easy. These two tasks are sometimes at conflict though, because when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
 
-As a habit, anything with the prefix `.to__` will be mutable, but it's not quite that easy.
+Most edits do mutate the original. Any time you change the text, like this, it mutates: 
+```js
+var r=nlp('I don\'t know what we\'re yelling about')
+r.match('yelling about').toUpperCase()
+r.out()
+//I don\'t know what we\'re YELLING ABOUT
+``` 
+
+sentence-ordering, slicing, and appending also mutate:
 ```js
 var r = nlp('he is nice')
 r.match('#Adjectives').append('really')
 r.out('text')
 //'he is really nice'
 ```
-
-After each subset match, the `Result` class ships a reference to the original object, so that it may make changes to the original.
 
 ## .clone()
 calling `.clone()` removes all references to the parent object, so that no changes will pass-through:
