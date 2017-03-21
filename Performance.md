@@ -24,7 +24,7 @@ nlp('my dog\'s name is Levi');
 //18ms
 
 //just tokenize
-let r = nlp.tokenize('my dog\'s name is Levi');
+let r = nlp.tokenize('my dog\'s name is Levi,');
 r.match(['spencer', 'levi']).tag('#Person'); //your own tagging
 //2ms
 ```
