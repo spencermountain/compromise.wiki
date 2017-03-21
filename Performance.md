@@ -1,8 +1,10 @@
-compromise takes about 200ms on init, to build-up its lexicon from roots. After that, each sentence can be parsed and queried at the couple-millisecond-level. This sounds fast, but is still a relevant amount of time. A novel may take 20 seconds at that speed.
+compromise takes about `200ms` on init, to build-up its lexicon from roots. 
 
-it is almost twice-as-fast on node v7, as opposed to node v4.
+After that, each sentence can be parsed and queried at the 15-20 millisecond-level. This sounds fast, but is still a relevant amount of time. A novel may take 20 seconds at that speed.
 
-to try it on your hardware, you may want to run
+If performance is an issue in the backend, note that it is almost twice-as-fast on node v7, as opposed to node v4.
+
+to try an easy speed-test on your hardware, you may want to run
 ```bash
 $ node scripts/benchmark.js
 ```
