@@ -2,7 +2,7 @@ compromise takes about `200ms` on init, to build-up its lexicon from roots.
 
 After that, each sentence can be parsed and queried at the 15-20 millisecond-level. This sounds fast, but is still a relevant amount of time. A novel may take 20 seconds at that speed.
 
-If performance is an issue in the backend, note that it is almost twice-as-fast on node v7, as opposed to node v4.
+In the backend, if performance is an issue, note that it is almost twice-as-fast on node v7, as opposed to node v4.
 
 to try an easy speed-test on your hardware, you may want to run
 ```bash
@@ -19,13 +19,13 @@ you can see a demo of this [here](https://github.com/nlp-compromise/compromise/t
 ### Disabling POS-tagging
 you can turn-off the most laborious part of compromise, part-of-speech tagging, if you don't need word-categorization, by calling `nlp.tokenize()` instead:
 ```js
-//tokenize+tag
+//implicit tokenize+tag
 nlp('my dog\'s name is Levi'); 
 //18ms
 
 //just tokenize
 let r = nlp.tokenize('my dog\'s name is Levi');
-r.match(['spencer', 'levi']).tag('#Person'); //some ad-hoc tagging
+r.match(['spencer', 'levi']).tag('#Person'); //your own tagging
 //2ms
 ```
 
