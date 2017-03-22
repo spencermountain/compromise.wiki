@@ -4,7 +4,7 @@ It's built at runtime through conjugation and transformation of a [few seed data
 
 It's not intended to be used independently, as it is been diffed with the word-suffix rules, as to not offer redundant classification.
 
-#Adding words
+# Adding words
 the lexicon can be dynamically updated and changed, to fit your application.
 ```javascript
 var myWords={
