@@ -62,7 +62,7 @@ r= nlp('john is singing. Sara was singing.').verbs().toPastTense().out('array')
 //[was, was]
 ```
 
-##no more `nlp.person(), nlp.value()...`
+## no more `nlp.person(), nlp.value()...`
 **every input** will now be pos-tagged, and supplied the appropriate methods for each sequence.
 ```javascript
 let r= nlp('five years old')
@@ -76,7 +76,7 @@ nlp('john is cool').tagAs('Noun').nouns().toPlural().out('text')
 //john is cools
 ```
 
-##Match/subset-lookup `.match()`
+## Match/subset-lookup `.match()`
 see [match syntax](https://github.com/nlp-compromise/compromise/wiki/Match-syntax)
 ```javascript
 nlp('john is cool and jane is nice').match('#Person is').out('array')
