@@ -1,4 +1,4 @@
-##Text interface
+## Text interface
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
 * [recipeek](https://github.com/mbchoa/recipeek) - recipe discovery app using NLP 
 * [VoicePlay](https://github.com/tajddin/voiceplay) - amazon echo skill for mediaplayers
@@ -11,6 +11,7 @@
 * [Begin.com](http://begin.com) - task management bot
 * [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
 * [toPlayFor](http://www.toplayfor.com/) - interactive storytelling game
+* [Alana](https://alana.cloud/) - bot framework
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
