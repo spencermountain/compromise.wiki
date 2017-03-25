@@ -1,10 +1,10 @@
 compromise can be run where javascript can run.
 it will work easily on server and client sides:
-###Client-side
+### Client-side
 ```html
 <html>
   
-<script src="https://unpkg.com/nlp_compromise@latest/builds/nlp_compromise.min.js"></script>
+<script src="https://unpkg.com/compromise@latest/builds/compromise.min.js"></script>
   <script>
     var t = window.nlp('dinosaur').nouns().toPlural()
     alert(t.out('text'))
@@ -12,7 +12,7 @@ it will work easily on server and client sides:
 </html>
 ```
 
-###Server-side
+### Server-side
 > `npm install compromise`
 
 ```javascript
@@ -22,16 +22,16 @@ console.log(t.out('text'))
 // 'dinosaurs'
 ```
 
-##Elsewhere!
+## Elsewhere!
 
-###google big-query
+### google big-query
 ![in bigQuery](https://pbs.twimg.com/media/Con001NVYAET6yo.png)
 
-###Web-workers
+### Web-workers
 [see demo](https://github.com/nlp-compromise/compromise/tree/v7/demo/webworker)
 
 ### React-Native
 [see issue](https://github.com/nlp-compromise/compromise/pull/307)
 
-###ClosureScript
+### ClosureScript
 see it in action [here](https://github.com/turbopape/milestones)
