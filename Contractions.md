@@ -20,7 +20,7 @@ nlp("i'm good.").terms().data()
 
 There is a meaningful difference between contractions and possessives. Care is taken not to tag `john's house` as a possible contraction ('john is house'?).
 
-#.contractions()
+# .contractions()
 calling `.contractions()` returns both contracted, and *possible contractions* as a list:
 ```js
 r= nlp(`john is nice. john's cool.`)
