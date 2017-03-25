@@ -53,7 +53,7 @@ let matches = nlp('John eats glue').match('john [Adverb]? eats glue').out('text'
 //"John eats glue"
 ```
 
-#Greedy matches
+# Greedy matches
 the `+` character at the end of a tag (or `.`) implies the match will continue with repeated consecutive matches:
 ```js
 nlp('john, david, and joe went fishing').match('#Person+ and joe').out('text')
