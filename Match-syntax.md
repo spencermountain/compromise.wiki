@@ -5,14 +5,14 @@ For ease of use, it *superficially* resembles regex.
 Results are an array of `Terms` objects, which allows you to manipulate individual matches, or operate on them in bulk. Transformations to matches apply to the original terms themselves, so you can efficiently inspect, transform, then return your parsed text.
 
 
-## Basic matching
+### Basic matching
 term-term matches use normalised & non-normalised text as a direct lookup:
 ```javascript
 let matches = nlp('John eats glue!').match('john eats glue').out('text')
 //"John eats glue"
 ```
 
-## POS matching
+### POS matching
 you can loosen a search by any matching part-of-speech, allowing you to find all the things john eats, for example:
 ```javascript
 let matches = nlp('John eats glue').match('john eats #Noun').out('text')
@@ -30,7 +30,7 @@ the tags can also be optional `?`, or greedy `+`
  //'really, really good'
 ```
 
-## Wildcard matching
+### Wildcard matching
 The `.` character means 'any one term'.
 ```javascript
 let matches = nlp('John eats glue').match('john . glue').out('text')
@@ -43,7 +43,7 @@ let matches = nlp('John always ravenously eats his glue').match('john * eats').o
 //"John always ravenously eats"
 ```
 
-## Optional matching
+### Optional matching
 The `?` character at the end of a word means it isn't necessary to be there.
 ```javascript
 let matches = nlp('John eats glue').match('john always? eats glue').out('text')
@@ -53,28 +53,28 @@ let matches = nlp('John eats glue').match('john [Adverb]? eats glue').out('text'
 //"John eats glue"
 ```
 
-# Greedy matches
+### Greedy matches
 the `+` character at the end of a tag (or `.`) implies the match will continue with repeated consecutive matches:
 ```js
 nlp('john, david, and joe went fishing').match('#Person+ and joe').out('text')
 //'john, david and joe'
 ```
 
-## List of options
+### List of options
 `(word1|word2)` parentheses allow listing possible matches for the word
 ```javascript
 let matches = nlp('John eats glue').match('john (eats|sniffs|wears) .').out('text')
 //"John eats glue"
 ```
 
-## Capture-groups
+### Capture-groups
 `$1` matches the current word
 ```javascript
 let matches = nlp('John eats the glue').replace('the [Noun]', 'the cyber-$1').out('text')
 //"John eats the cyber-glue"
 ```
 
-## Location flags
+### Location flags
 A leading `^` character means 'at the start of a sentence'.
 ```javascript
 let matches = nlp('John eats glue').match('^john eats ...').out('text')
@@ -87,8 +87,15 @@ let matches = nlp('John eats glue').match('eats glue$').out('text')
 //"eats glue"
 ```
 
+### Negative
+you can specify a not-match with a `!` character:
+```js
+str='Homer Simpson and Homer Adkins'
+nlp(str).match('homer !simpson').out()
+//'Homer Adkins'
+```
 
-## Range
+### Range
 you can specify a max, min number of wildcard terms, like this:
 ```js
 str='homer j j j j simpson'
