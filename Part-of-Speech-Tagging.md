@@ -13,7 +13,7 @@ nlp("John's family").terms(0).data() /* =>
   }
 }] */
 ```
-##Process
+## Process
 The [brill-based](https://en.wikipedia.org/wiki/Brill_tagger) pos-tagger used in nlp_compromise briefly works as follows:
 
 * **[[Lexicon]] lookup** for known-words and their most-frequent tag, like *'walk'*
