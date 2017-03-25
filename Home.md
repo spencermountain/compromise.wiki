@@ -30,31 +30,31 @@ should help to get you started developing with the library and/or contributing t
 * Tape
 * Tap-Spec
 
-####Installing NodeJS
+#### Installing NodeJS
 We also use a number of node.js tools to initialize, test and build NLP-Compromise. 
 You must have node.js and its package manager (npm) installed. You can get these tools from 
 [nodejs.org](http://nodejs.org/).
 
-####Building NLP-Compromise
+#### Building NLP-Compromise
 [Once you have set up your environment](https://github.com/nlp-compromise/nlp_compromise/blob/master/CONTRIBUTING.MD), just run:
 
 ```
 npm run build
 ```
 
-####Install with npm
+#### Install with npm
 
 ```
 $ npm install compromise
 ```
 
-####Javascript Import
+#### Javascript Import
 
 ```
 let nlp = require('nlp_compromise');
 ```
 
-####See it in Action
+#### See it in Action
 Once you have the project installed and referenced in a Javascript file, you can use the following
 code to see the project in action:
 ```javascript
@@ -99,7 +99,7 @@ nlp(transcript).topics().out('freq')//11 seasons of friends
 //   ....
 ```
 
-####Running tests
+#### Running tests
 To execute all unit tests, use:
 
     npm run test
@@ -108,13 +108,13 @@ To execute client-side tests, use:
 
     npm run testbrowser
 
-####Deployment
+#### Deployment
 To deploy compromise, simply link to the project's CDN library
 
 ```
 <script src="https://unpkg.com/compromise@latest/builds/compromise.min.js"></script>
 ```
-####Continuous Integration
+#### Continuous Integration
 
 ##### Travis CI
 
@@ -122,22 +122,22 @@ Travis CI is a continuous integration service, which can monitor GitHub for new 
 
 You will need to enable the integration between Travis and GitHub. See the Travis website for more instruction on how to do this.
 
-####Versioning
+#### Versioning
 
 We use [SemVer](http://semver.org/) for versioning. For the versions available, 
 see the [tags on this repository](https://github.com/nlp-compromise/nlp_compromise/tags). 
 
-###Contributing
+### Contributing
 
 Please read [CONTRIBUTING.md](https://github.com/nlp-compromise/nlp_compromise/wiki/contributing) for details on our code of conduct, and the process for submitting pull requests to us.
 
-##Authors
+## Authors
 
 * **Spencer Kelly** -[SpencerMountain](https://github.com/spencermountain)
 
 See also the list of [contributors](https://github.com/nlp-compromise/nlp_compromise/graphs/contributors) who participated in this project.
 
-##How you can help
+## How you can help
 
 Filing issues is helpful but **pull requests** that improve the code and the docs are even better!
 Not only do we welcome all contributions, but we will gladly work with you to incorporate commits 
@@ -147,7 +147,7 @@ As for this wiki, feel free to edit it liberally as you wish. Join the [slack gr
 
 You can also email the benevolent dictator, [spencer](mailto:spencermountain@gmail.com).
 
-##License
+## License
 
 Code licensed under an [MIT License](LICENSE.md).
 
