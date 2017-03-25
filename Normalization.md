@@ -14,6 +14,6 @@ Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into
 * `nlp.person('Dr. John H. Smith').root()` -> 'john smith'
 * `nlp.text('He ate the eggs.').root()` -> 'he eat the egg'
 
-####Phrasal Verbs
+#### Phrasal Verbs
 'beef up' is one verb, and not two terms. (ie. It's not a direction of beefing.) But many false-positives are avoided - *sleep in* is combined, but *sleep out* is not. *Brighten up* is combined, but *brighten down* is not.
 
