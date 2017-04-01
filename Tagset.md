@@ -5,7 +5,7 @@ const mapping = {
   CC: 'Conjunction',
   CD: 'Cardinal',
   DT: 'Determiner',
-  // EX: 'Existential there',
+  EX: 'Noun', //Existential there
   FW: 'Expression',
   IN: 'Preposition',
   JJ: 'Adjective',
@@ -16,16 +16,15 @@ const mapping = {
   NNS: 'Plural',
   NNP: 'Singular',
   NNPS: ' Plural',
-  // PDT: 'Predeterminer',
   POS: 'Possessive',
   PRP: 'Pronoun',
-  'PRP$': 'Pronoun',
   RB: 'Adverb',
   RBR: 'Comparative',
   RBS: 'Superlative',
-  // RP: 'Particle',
+  RP: 'PhrasalVerb',
+  // PDT: 'Predeterminer',
   // SYM: 'Symbol',
-  // TO: 'to',
+  TO: 'Conjunction',
   UH: 'Expression',
   VB: 'Verb',
   VBD: 'PastTense',
@@ -33,9 +32,10 @@ const mapping = {
   VBN: 'Verb', // past participle
   VBP: 'PresentTense', // non-3rd person singular present
   VBZ: 'PresentTense', // 3rd person singular present
+  'PRP$': 'Pronoun',
+  'WP$': 'Possessive',
   WDT: 'Determiner',
   WP: 'Pronoun',
-  'WP$': 'Possessive',
   WRB: 'Adverb',
 }
 ```
