@@ -35,3 +35,8 @@ console.log(t.out('text'))
 
 ### ClosureScript
 see it in action [here](https://github.com/turbopape/milestones)
+
+### Google cloud functions
+deploying a javascript library like this as a google cloud function couldn't be easier. just as 
+`"compromise":"latest"`:
+![google cloud](https://cloud.githubusercontent.com/assets/399657/24621519/ba6c5a68-186f-11e7-84dd-02d73d13c508.png)
