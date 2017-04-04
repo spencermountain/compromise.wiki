@@ -12,6 +12,7 @@
 * [Koi](https://github.com/Wildhoney/Koi) - voice-directed virtual assistant
 * [toPlayFor](http://www.toplayfor.com/) - interactive storytelling game
 * [Alana](https://alana.cloud/) - bot framework
+* [Superscript](http://superscriptjs.com) - A dialogue engine for creating chat bots 
 
 ## Language manipulation
 * [Hulkify](https://www.npmjs.com/package/hulkify) - "HULK VERY HAPPY!!"
