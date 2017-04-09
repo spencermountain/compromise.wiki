@@ -99,7 +99,7 @@ nlp(str).match('homer !simpson').out()
 you can specify a max, min number of wildcard terms, like this:
 ```js
 str='homer j j j j simpson'
-nlp(str).match('homer {2,6} simpson').out()
+nlp(str).match('homer #Acronym{2,6} simpson').out()
 ```
 
 ### Prefix, suffix, infix
