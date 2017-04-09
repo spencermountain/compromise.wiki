@@ -102,11 +102,12 @@ str='homer j j j j simpson'
 nlp(str).match('homer {2,6} simpson').out()
 ```
 
-### Prefix/suffix/infix
-you can look for sub-term matches aswell, using the `_` character:
+### Prefix, suffix, infix
+you can look for sub-word matches, using the `_` character:
 ```js
 var r= nlp(`it's kind of a funny story`)
 r.match('_nny') //funny
 r.match('fu_')  //funny
 r.match('_nn_') //funny
+r.match('_d story').found //false
 ```
