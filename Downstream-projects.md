@@ -27,3 +27,9 @@
 * [EventSource](https://github.com/lgomez/eventsourced) - software state-change analysis
 * [Eventn](https://eventn.com) - interpretation and manipulation [of sms messages](https://eventn.com/recipes/text-parsing-with-nlp-compromise) as-a-service
 
+## Grammatical-matching
+* [Listify](https://leanstooneside.tumblr.com/) - tumbler blog of lists
+
+## UI/demos
+* [POS-tagging, NER](http://kmtabish.com/articles/NLP/) by Khan Mohammed Tabish
+* [Matching/Splitting](https://nlp-on-polymer.firebaseapp.com/splitter) by Samuel Jones
