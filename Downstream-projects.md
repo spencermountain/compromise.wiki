@@ -33,3 +33,4 @@
 ## UI/demos
 * [POS-tagging, NER](http://kmtabish.com/articles/NLP/) by Khan Mohammed Tabish
 * [Matching/Splitting](https://nlp-on-polymer.firebaseapp.com/splitter) by Samuel Jones
+* [Topix](https://topix.io/) - Full text analysis and exploration on the client-side
