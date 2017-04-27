@@ -744,12 +744,12 @@
 ```
 
 
-#### [toTextValue()](https://nlp-expo.firebaseapp.com/docs#values/toTextValue)
+#### [toText()](https://nlp-expo.firebaseapp.com/docs#values/toText)
 
 > *turn a number like `5,500` into it's textual form, like `five thousand five hundred`*
 
 ```js
- nlp('10 things i hate about you').values().toTextValue().all().out()
+ nlp('10 things i hate about you').values().toText().all().out()
 //ten things i hate about you
 ```
 
@@ -759,7 +759,7 @@
 > *turn a number into numerical form, but with nice commas, like `5,500`*
 
 ```js
- nlp('five hundred sixty two thousand, four hundred and seven').values().toTextValue().all().out()
+ nlp('five hundred sixty two thousand, four hundred and seven').values().toText().all().out()
 //'562,407'
 ```
 
