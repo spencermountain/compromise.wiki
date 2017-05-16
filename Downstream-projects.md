@@ -20,6 +20,7 @@
 
 ## Natural Language Generation
 * [Malepropp](https://github.com/MichaelPaulukonis/malepropp)
+* [perchance](https://perchance.org/welcome) - text generation platform
 
 ## Software tools
 * [Topick](https://github.com/siawyoung/topick) - Topic-extraction in html
