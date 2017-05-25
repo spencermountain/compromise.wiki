@@ -1,4 +1,4 @@
-compromise uses it's own part-of-speech tagset, in an effort to be approachable as possible, and reduce linguistic [[jargon]]. It is however, very close to the [penn treebank](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html) if you wanna map them over:
+compromise uses its own part-of-speech tagset, in an effort to be approachable as possible, and reduce linguistic [[jargon]]. It is however, very close to the [penn treebank](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html) if you wanna map them over:
 
 ```js
 const mapping = {
@@ -39,3 +39,5 @@ const mapping = {
   WRB: 'Adverb',
 }
 ```
+
+Some tags imply others already – these can be found [here](https://github.com/nlp-compromise/compromise/tree/master/src/tagset/tags). For example, when adding terms to a custom lexicon, if you specify a term as `'Singular'`, you don't also have to specify it as `'Noun'`.
