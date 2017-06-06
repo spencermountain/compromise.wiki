@@ -1,3 +1,4 @@
+we love to see compromise used in clever ways, please share!
 ### 👓 Language Understanding
 * [Project Fortis](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - a Microsoft NER project on twitter feeds
 * [Topix](https://topix.io/) - Full text analysis and exploration on the client-side
