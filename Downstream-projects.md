@@ -1,3 +1,8 @@
+## Language Understanding
+* [Project Fortis](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - a Microsoft NER project on twitter feeds
+* [Topick](https://github.com/siawyoung/topick) - Topic-extraction within html
+* [Eventn](https://eventn.com) - interpretation and manipulation [of sms messages](https://eventn.com/recipes/text-parsing-with-nlp-compromise) as-a-service
+
 ## Text interface
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
 * [recipeek](https://github.com/mbchoa/recipeek) - recipe discovery app using NLP 
@@ -23,10 +28,8 @@
 * [perchance](https://perchance.org/welcome) - text generation platform
 
 ## Software tools
-* [Topick](https://github.com/siawyoung/topick) - Topic-extraction in html
 * [Ngrammer](https://github.com/claudiorodriguez/ngrammer) - sourcecode analysis
 * [EventSource](https://github.com/lgomez/eventsourced) - software state-change analysis
-* [Eventn](https://eventn.com) - interpretation and manipulation [of sms messages](https://eventn.com/recipes/text-parsing-with-nlp-compromise) as-a-service
 
 ## Grammatical-matching
 * [Listify](https://leanstooneside.tumblr.com/) - tumbler blog of lists
