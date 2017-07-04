@@ -3,7 +3,8 @@ There is some judgement and decisions about how a text is broken into units, whi
 ## Sentences
 ***compromise*** has a crafty rule-based method for interpreting when a sentence begins and ends.
 ```javascript
-nlp.text("Hi Dr. Miller the price is 4.59 for the U.C.L.A. Ph.Ds.").sentences.length
+let doc=nlp("Hi Dr. Miller the price is 4.59 for the U.C.L.A. Ph.Ds.")
+doc.sentences().length
 // 1
 ```
 It can handle non-sentence uses of periods, exclamation marks, and question marks.
