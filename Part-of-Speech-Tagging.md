@@ -29,3 +29,19 @@ Some tags in nlp_comp are also classes, with ad-hoc methods to extend `Term`.
 For example, when a term `t` becomes recognised as a Verb, it earns the method `t.conjugate()`.
 
 nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the tagset [here](https://github.com/nlp-compromise/compromise/blob/master/src/tags/tree.js)
+
+
+## Tagging Issues:
+the easiest way to debug a tagging problem is to run `.verbose()` and view the output:
+```js
+var nlp=require('compromise')
+nlp.verbose('tagger'); //show logging for the tagger only
+nlp('it is supercalifragilisticexpialidocious')
+// 'it'          ->   Pronoun   (lexicon-match)
+// 'is'          ->   Copula    (lexicon-match)
+//               ->   Verb      (parent-tag)
+// 'supercal...' ->   Adjective (suffix-lookup)
+```
+if you want to change the tagging behaviour, a quick grep will find the 'suffix-lookup' logic, etc.
+
+Tagging is done in a few-dozen separate steps, and in a somewhat-delicate order. Changing tagging behaviour in one place may have unexpected effects, so be sure to run `npm test` :+1: 
