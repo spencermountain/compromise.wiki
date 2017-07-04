@@ -1,178 +1,52 @@
-We'd love for you to contribute to our source code and to make compromise even better than it is
-today! Here are the guidelines we'd like you to follow:
+# You're great! :raised_hands: 
+no really, you're great.
 
- - [Question or Problem?](#question)
- - [Issues and Bugs](#issue)
- - [Feature Requests](#feature)
- - [Submission Guidelines](#submit)
- - [Coding Rules](#rules)
- - [Further Info](#info)
+we welcome all contributions, hacking, and tomfoolery.
 
-## <a name="question"></a> Got a Question or Problem?
+## Asking for help
+Please help us [avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
+before requiring help:
 
-If you have questions about how to use NLP-Compromise, please direct these to the [Slack][http://superscript-slackin.herokuapp.com] discussion or [StackOverflow][stackoverflow].
+ 1) is your answer in the [official docs](http://compromise.cool/docs)?
+ 2) is your answer in the [wiki](https://github.com/nlp-compromise/compromise/wiki)?
+ 3) is your answer on [stackOverflow](https://stackoverflow.com/questions/tagged/nlp-compromise)?
+ 4) has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
+ 5) can it be fixed [using a custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon)?
 
-## <a name="issue"></a> Found an Issue?
+Thanks!
 
-If you find a bug in the source code or a mistake in the documentation, you can help us by
-submitting an issue to our [GitHub Repository][github]. Even better you can submit a Pull Request
-with a fix.
+## Creating an issue
+If you're looking for advice or help using the library, [join our slack group](http://slack.compromise.cool) instead of making an issue.
 
-**Please see the [Submission Guidelines](#submit) below.**
-
-## <a name="feature"></a> Want a Feature?
-
-You can request a new feature by submitting an issue to our [GitHub Repository][github].  If you
-would like to implement a new feature then consider what kind of change it is:
-
-* **Major Changes** that you wish to contribute to the project should be discussed first on our
-  [issues list][issues] or [Slack][slack] so that we can better coordinate our efforts,
-  prevent duplication of work, and help you to craft the change so that it is successfully accepted
-  into the project.
-* **Small Changes** can be crafted and submitted to the [GitHub Repository][github] as a Pull
-  Request.
-
-
-## <a name="docs"></a> Want a Doc Fix?
-
-If you want to help improve the docs, it's a good idea to let others know what you're working on to
-minimize duplication of effort. Create a new issue (or comment on a related existing one) to let
-others know what you're working on.
-
-For large fixes, please build and test the documentation before submitting the PR to be sure you
-haven't accidentally introduced any layout or formatting issues. You should also make sure that your
-commit message starts with "docs" and follows the **[Commit Message Guidelines](#commit)** outlined
-below.
-
-If you're just making a small change, don't worry about filing an issue first. Use the friendly blue
-"Improve this doc" button at the top right of the doc page to fork the repository in-place and make
-a quick change on the fly. When naming the commit, it is advised to follow the commit message
-guidelines below, by starting the commit message with **docs** and referencing the filename. Since
-this is not obvious and some changes are made on the fly, this is not strictly necessary and we will
-understand if this isn't done the first few times.
-
-## <a name="submit"></a> Submission Guidelines
-
-### Submitting an Issue
-Before you submit your issue search the archive, maybe your question was already answered.
-
-If your issue appears to be a bug, and hasn't been reported, open a new issue. Help us to maximize
-the effort we can spend fixing issues and adding new features, by not reporting duplicate issues.
-Providing the following information will increase the chances of your issue being dealt with
-quickly:
-
-* **Overview of the Issue** - if an error is being thrown a non-minified stack trace helps
-* **Motivation for or Use Case** - explain why this is a bug for you
-* **NLP-Compromise Version(s)** - is it a regression?
-* **Browsers and Operating System** - is this a problem with all browsers or only specific ones?
-* **Reproduce the Error** - provide a live example (using [Plunker][plunker] or
-  [JSFiddle][jsfiddle]) or an unambiguous set of steps.
-* **Related Issues** - has a similar issue been reported before?
-* **Suggest a Fix** - if you can't fix the bug yourself, perhaps you can point to what might be
-  causing the problem (line of code or commit)
-
-### Submitting a Pull Request
-Before you submit your pull request consider the following guidelines:
-
-* Search [GitHub](https://github.com/nlp-compromise/nlp_compromise/pulls) for an open or closed Pull Request
-  that relates to your submission. You don't want to duplicate effort.
-* Make your changes in a new git branch:
-
-    ```shell
-    git checkout -b my-fix-branch master
-    ```
-
-* Create your patch, **including appropriate test cases**.
-* Follow our [Coding Rules](#rules).
-* Run the full NLP-Compromise test suite and ensure that all tests pass.
-* Commit your changes using a descriptive commit message that follows our
-  [commit message conventions](#commit) and passes our commit message presubmit hook
-  (`validate-commit-msg.js`). Adherence to the [commit message conventions](#commit) is required,
-  because release notes are automatically generated from these messages.
-
-    ```shell
-    git commit -a
-    ```
-  Note: the optional commit `-a` command line option will automatically "add" and "rm" edited files.
-
-* Build your changes locally to ensure all the tests pass:
-
-    ```shell
-    npm test
-    ```
-
-* Push your branch to GitHub:
-
-    ```shell
-    git push origin my-fix-branch
-    ```
-
-In GitHub, send a pull request to `nlp-compromise:master`.
-If we suggest changes, then:
-
-* Make the required updates.
-* Re-run the NLP-Compromise test suite to ensure tests are still passing.
-* Commit your changes to your branch (e.g. `my-fix-branch`).
-* Push the changes to your GitHub repository (this will update your Pull Request).
-
-If the PR gets too outdated we may ask you to rebase and force push to update the PR:
-
-```shell
-git rebase master -i
-git push origin my-fix-branch -f
+If you believe you've found a bug, please make sure you're running [the latest version](npmjs.com/package/compromise):
+```js
+var nlp=require('compromise')
+console.log(nlp.version)
 ```
 
-_WARNING: Squashing or reverting commits and force-pushing thereafter may remove GitHub comments
-on code that were previously made by you or others in your commits. Avoid any form of rebasing
-unless necessary._
+When you're creating an issue, please try to isolate the issue to the smallest piece of text you can, and identify the method that is giving you unexpected results.
 
-That's it! Thank you for your contribution!
+it's pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview) to show your failing case, too.
 
-#### After your pull request is merged
+Cool! you're great.
 
-After your pull request is merged, you can safely delete your branch and pull the changes
-from the main (upstream) repository:
+## Creating an Pull-Request
+The goal of compromise is making a very small subset of nlp-tools that can be loaded into the browser trivially.
+For this reason, we don't do every task, or get 100% accuracy, or suit every application.
+Please consider how widely this library is used, in how many weird environments, for many different reasons, before adding new changes or features.
 
-* Delete the remote branch on GitHub either through the GitHub web UI or your local shell as follows:
+That being said, we're pretty cool, and non-pedantic people, and don't fuss too-much about trivial developer-stuff.
 
-    ```shell
-    git push origin --delete my-fix-branch
-    ```
+If you are making a substantial change, please [file an issue](https://github.com/nlp-compromise/compromise/issues/new) to see if it's a suitable-change, first.
 
-* Check out the master branch:
+If you're new or rusty, here's [instructions how to make a PR](https://yangsu.github.io/pull-request-tutorial/) on github.
 
-    ```shell
-    git checkout master -f
-    ```
+If you're adding a more lines of code, it's also good-practice to include some tests to show cases that your fix handles:
+```js
+npm run test
+```
+Please make sure tests pass before creating a PR. Please describe the reasoning and outline of your changes in the PR. Don't worry about making a build, we can do that before the next release.
 
-* Delete the local branch:
+Compromise is written in es5 javascript. We've got some eslint and esformatter files in the repo that should 'just work' with prettier or standard.. Who cares though.
 
-    ```shell
-    git branch -D my-fix-branch
-    ```
-
-* Update your master with the latest upstream version:
-
-    ```shell
-    git pull --ff upstream master
-    ```
-
-## <a name="rules"></a> Coding Rules
-
-To ensure consistency throughout the source code, we use rules found in .eslintrc and .esformatter. It's not a huge deal, but it keeps commits clean and easy to read.
-
-## <a name="info"></a> Further Information
-You can find out more detailed information about contributing in the
-[NLP-Compromise documentation][contributing].
-
-[coc]: https://github.com/nlp-compromise/nlp_compromise/blob/master/CODE_OF_CONDUCT.md
-[github]: https://github.com/nlp-compromise/nlp_compromise
-[slack]: http://superscript-slackin.herokuapp.com/
-[groups]: https://groups.google.com/forum/?fromgroups#!forum/nlp-compromise
-[js-style-guide]: https://google.github.io/styleguide/javascriptguide.xml
-[jsfiddle]: http://jsfiddle.net/
-[plunker]: http://plnkr.co/edit
-[issues]: https://github.com/nlp-compromise/nlp_compromise/issues
-[stackoverflow]: http://stackoverflow.com/questions/tagged/nlp-compromise
-[unit-testing]: https://github.com/substack/tape
-[Common Locale Data Repository (CLDR)]: http://cldr.unicode.org
+:rocket:
