@@ -1,6 +1,8 @@
 lots of work to do! free bugs!
 
 ```js
+var nlp=require('compromise')
+
 // support greedy '+' better
 nlp('would have not had been walking').match('#Auxillary+ #Verb').debug();
 
@@ -33,9 +35,9 @@ other cool ideas:
 
 * automatic redaction of people/places/addresses etc
 
-* support a syllable parsing/output format [https://github.com/nlp-compromise/nlp-syllables]
+* support a [syllable parsing/output format](https://github.com/nlp-compromise/nlp-syllables)
 
-* support for US/UK localization [https://github.com/nlp-compromise/nlp-locale]
+* support for [US/UK localization](https://github.com/nlp-compromise/nlp-locale)
 
 * front-end text highlighting element/component
 
