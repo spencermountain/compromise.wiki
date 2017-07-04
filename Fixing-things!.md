@@ -1,20 +1,5 @@
 Because it will never be perfect, debugging and fixing issues ought to be as streamlined-as-possible.
 
-## Tagging Issues:
-the easiest way to debug a tagging problem is to run `.verbose()` and view the output:
-```js
-var nlp=require('compromise')
-nlp.verbose('tagger'); //show logging for the tagger only
-nlp('it is supercalifragilisticexpialidocious')
-// 'it'          ->   Pronoun   (lexicon-match)
-// 'is'          ->   Copula    (lexicon-match)
-//               ->   Verb      (parent-tag)
-// 'supercal...' ->   Adjective (suffix-lookup)
-```
-if you want to change the tagging behaviour, a quick grep will find the 'suffix-lookup' logic, etc.
-
-Tagging is done in a few-dozen separate steps, and in a somewhat-delicate order. Changing tagging behaviour in one place may have unexpected effects, so be sure to run `npm test` :+1: 
-
 ## Verb Conjugation Issues:
 to fix one-off errors in conjugations, the easiest way is to add to the irregular verbs list. Once the terms are tagged as a `#Verb`, a verbPhrase is pulled-apart into: 
 * auxiliaries (like 'will have had'), 
