@@ -1,10 +1,10 @@
 # You're great! :raised_hands: 
 no really, you're great.
 
-we welcome all contributions, hacking, and tomfoolery.
+we welcome all contributions, hacking, and help.
 
-## Asking for help
-Please help us [avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
+## Asking for help:
+Please help us [avoid open-source-burnout:face_with_head_bandage:](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
 before requiring help:
 
  1) is your answer in the [official docs](http://compromise.cool/docs)?
@@ -30,7 +30,7 @@ it's pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https:
 
 Cool! you're great.
 
-## Creating an Pull-Request
+## Creating a Pull-Request:
 The goal of compromise is making a very small subset of nlp-tools that can be loaded into the browser trivially.
 For this reason, we don't do every task, or get 100% accuracy, or suit every application.
 Please consider how widely this library is used, in how many weird environments, for many different reasons, before adding new changes or features.
