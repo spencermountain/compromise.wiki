@@ -25,24 +25,3 @@ Namely, it can be run right on the user's computer instead of a server.
 #### Lexicon
 Because the library can conjugate all sorts of forms, it only needs to store one grammatical form.
 The lexicon was built using the [American National Corpus](http://www.americannationalcorpus.org/), then intersected with the regex rule-list. For example, it lists only 300 verbs, then blasts-out their 1200+ derived forms. You can augment this lexicon by doing [this](https://github.com/nlp-compromise/compromise/wiki/Lexicon#adding-words)
-
-#### Contractions
-It puts a 'silent token' into the phrase for contractions. Otherwise a meaningful part-of-speech could be neglected.
-```javascript
-nlp("i'm good.").out('terms')
- [{
-   text:"i'm",
-   silent_term:'i',
-   tags:['Pronoun', 'Noun']
- },
- {
-   text:"",
-   silent_term:'am',
-   tags:['Copula', 'Verb']
- },
- {
-   text:'good.',
-   silent_term:'',
-   tags:['Adjective']
- }]
-```
