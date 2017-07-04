@@ -1,4 +1,4 @@
-compromise takes about `200ms` on init, to build-up its lexicon from roots. 
+in a modern desktop browser, compromise takes about `160ms` on init, to build-up its lexicon from roots. 
 
 After that, each sentence can be parsed and queried at the 15-20 millisecond-level. This sounds fast, but is still a relevant amount of time. A novel may take 20 seconds at that speed.
 
