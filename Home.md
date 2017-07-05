@@ -32,4 +32,4 @@ console.log(nlp.version)
 
 When you're creating an issue, please try to isolate the issue to the smallest case you can.
 
-it's pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview), too. :heartbeat: 
+it's also pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview) for the issue
