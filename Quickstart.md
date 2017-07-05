@@ -23,18 +23,35 @@ console.log(t.out('text'))
 
 ***
 
-#### google big-query
-![in bigQuery](https://pbs.twimg.com/media/Con001NVYAET6yo.png)
-
 #### Web-workers
-[see demo](https://github.com/nlp-compromise/compromise/tree/v7/demo/webworker)
+Because it's all string-manipulation, compromise is a synchronous (blocking) process.
+However, it can process text asynchronously, depending on how the browser handles webworkers.
+```js
+//loads and runs compromise inside the worker-instance
+self.addEventListener('message', function(e) {
+  importScripts('https://unpkg.com/compromise@latest/builds/compromise.min.js');
+  var r = self.nlp(e.data);
+  var s = r.sentences().toUpperCase();
+  self.postMessage(s.out('terms'));
+}, false);
+```
+[see demo](https://github.com/nlp-compromise/compromise/tree/master/demo/webworker)
+Because there is a ~200ms initialization of the library each time, it may make sense to spawn a handful of them, depending on your uses.
 
 #### React-Native
-[see issue](https://github.com/nlp-compromise/compromise/pull/307)
+compromise exports itself on `self`, under conditions that support use in native-mobile environments.
+[see issue](https://github.com/nlp-compromise/compromise/pull/307).
+Compromise is also used via [WebViewJavascriptBridge](https://github.com/marcuswestin/WebViewJavascriptBridge) in iOS.
 
 #### ClosureScript
-see it in action [here](https://github.com/turbopape/milestones)
+Native javascript libraries can be pulled into `.cjs` files, see it in action [here](https://github.com/turbopape/milestones)
+
+#### TypeScript/Angular
+compromise offers basic support for [external typings](https://github.com/nlp-compromise/compromise/blob/master/compromise.d.ts) but could use [some help](https://github.com/nlp-compromise/compromise/issues/162).
 
 #### Google cloud functions
 deploying a javascript library like this as a google cloud function couldn't be easier:
 ![google cloud](https://cloud.githubusercontent.com/assets/399657/24621519/ba6c5a68-186f-11e7-84dd-02d73d13c508.png) ![google cloud2](https://cloud.githubusercontent.com/assets/399657/24621597/07713e3c-1870-11e7-92c3-0e131a094189.png)
+
+#### google big-query
+![in bigQuery](https://pbs.twimg.com/media/Con001NVYAET6yo.png)
