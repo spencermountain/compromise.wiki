@@ -1,10 +1,14 @@
 # You're great! :raised_hands: 
 no really, you're great.
 
-we welcome all contributions, hacking, and help. 
+Welcome to `compromise`. We welcome all contributions, and help. 
+
+If you're looking for a fun open-source project to help-out with, join in.
+
+It's very helpful to **hunt around for some bugs** (there's lots!) - new developers should [write a couple tests :heart:](./Contributing), library-users can **fix the docs**, [share your work](./Downstream_Projects), or pickup a [Todo](./Todo) or [open issue](https://github.com/nlp-compromise/compromise/issues).
 
 ## Asking for help:
-Please help us [avoid open-source-burnout:face_with_head_bandage:](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
+Please help us [avoid open-source-burnout :face_with_head_bandage:](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
 before requiring help:
 
  1) is your answer in the [official docs](http://compromise.cool/docs)?
@@ -24,6 +28,6 @@ var nlp=require('compromise')
 console.log(nlp.version)
 ```
 
-When you're creating an issue, please try to isolate the issue to the smallest piece of text you can, and identify the method that is giving you unexpected results.
+When you're creating an issue, please try to isolate the issue to the smallest case you can.
 
-it's pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview) to show your failing case, too.
+it's pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview), too. :heartbeat: 
