@@ -27,3 +27,12 @@ This works by first, [converting it into infinitive form](https://github.com/nlp
 It's able to get [high-80%'s](https://github.com/nlp-compromise/nlp_compromise/tree/master/test/perf_tests/conjugate_test/nodebox) on the [nodeboxLinguistics testset](https://github.com/silentrob/tense/blob/master/lib/verb.txt)
 
 If you find mis-conjugated verb, review [which rule](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/term/verb/conjugate/suffix_rules.js) is misbehaving, or if the verb is a unique, irregular form, add it to the [irregular verb list](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/data/irregular_verbs.js).
+
+## Verb Conjugation Issues:
+to fix one-off errors in conjugations, the easiest way is to add to the irregular verbs list. Once the terms are tagged as a `#Verb`, a verbPhrase is pulled-apart into: 
+* auxiliaries (like 'will have had'), 
+* adverbs (like 'really'), 
+* negations (like 'not'), 
+* the main verb (like 'walked')
+
+The main verb is first converted into infinitive form - like 'walk'. We then check 'walk' a list of irregulars, and then against a series of rules + patterns to generate its conjugated forms. All conjugation logic is found in [./src/result/subset/verbs](https://github.com/nlp-compromise/compromise/tree/dev/src/result/subset/verbs/methods). It's not too fancy.
