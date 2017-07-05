@@ -19,11 +19,11 @@ before requiring help:
  4. has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
  5. can it be fixed [using a custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon)?
 
+If you're looking for advice or help using the library, [join our slack group](http://slack.compromise.cool) instead of making an issue.
+
 Thanks!
 
 ## Creating an issue
-If you're looking for advice or help using the library, [join our slack group](http://slack.compromise.cool) instead of making an issue.
-
 If you've found a bug, please check if you're running [the latest version](npmjs.com/package/compromise):
 ```js
 var nlp=require('compromise')
