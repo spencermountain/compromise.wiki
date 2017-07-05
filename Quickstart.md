@@ -1,4 +1,5 @@
-compromise can be run where javascript can run... which is a lot of places.
+**compromise** is built in javascript, and compiled down to a small file, for easy usage basically anywhere.
+If you're running compromise is a cool place, please add it to the list!
 
 ## Client-side
 ```html
