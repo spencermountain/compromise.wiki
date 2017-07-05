@@ -1,3 +1,4 @@
+## Mutability
 `compromise` was built to make both editing and matching of text documents easy. These two tasks are sometimes at conflict though, because when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
 
 Most edits do mutate the original. Any time you change the text, like this, it mutates: 
@@ -16,7 +17,7 @@ r.out('text')
 //'he is really nice'
 ```
 
-## .clone()
+# .clone()
 calling `.clone()` removes all references to the parent object, so that no changes will pass-through:
 ```js
 var r = nlp('he is nice')
