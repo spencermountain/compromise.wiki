@@ -1,11 +1,13 @@
-A `#Noun` is a *person, place, or thing* that a sentence can be about. They can be grabbed from a text with: 
+A **#Noun** is a `'person, place, or thing'` that a sentence can be about. Nouns can be grabbed from a text with: 
 ```js
-var doc = nlp(myText);
+var doc = nlp('Rob Ford was the mayor of Toronto');
 var nouns=doc.nouns()
 nouns.out('array')
+//['rob ford', 'mayor of toronto']
 
 //or match each noun individually,
 doc.match('#Noun')
+['rob','ford','mayor','toronto']
 ```
 
 nouns can also be tagged as
@@ -29,7 +31,7 @@ Organization
 Pronoun, Actor, Unit, Demonym, Possessive
 ```
 
-##Noun inflection
+## Noun inflection
 compromise can convert nouns and noun-phrases into singular and plural forms, and back again.
 
 This is done using a list of rules taken from [Damian Conway's paper](http://users.monash.edu/~damian/papers/HTML/Plurals.html), [Bermi Ferrer's library](https://github.com/bermi/Python-Inflector/blob/master/rules/english.py) and learned from stress-testing.
