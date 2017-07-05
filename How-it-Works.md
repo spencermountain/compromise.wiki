@@ -10,6 +10,7 @@ ok i'll admit it,
 
 first- up,
 * [Lexicon](./Lexicon) because file-size is huge a constraint, we ship the lexicon in a very reduced format, then build it up into all of the conjugations, inflections, and random forms of each term.
+
 then when we get a piece of text, as input:
 * [Tokenization](./Tokenization) into sentences, and their terms. It's always an array-of-arrays now.
 then,
