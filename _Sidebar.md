@@ -21,13 +21,20 @@
   <a href="./Part-of-Speech-Tagging">Tagging</a>
 </p>
 <p>
+  <a href="./Match-Syntax">Matches</a>
+</p>
+<hr/>
+<p>
   <a href="./Verb-Conjugation">Verbs</a>
+</p>
+<p>
+  <a href="./Noun-Inflection">Nouns</a>
 </p>
 <p>
   <a href="./Value-Parsing">Numbers</a>
 </p>
 <p>
-  <a href="./Noun-Inflection">Nouns</a>
+  <a href="./Dates">Dates</a>
 </p>
 <hr/>
 <p>
