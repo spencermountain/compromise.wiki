@@ -5,6 +5,7 @@
   </h4>
   I mean it!
 </div>
+
 <p></p>
 
 to jump right in, take a look at the [TODOs](./Todo), or [open issues](https://github.com/nlp-compromise/compromise/issues).
@@ -16,7 +17,7 @@ cd compromise
 npm install
 npm test
 ```
-development and iterating has never been cooler:
+development and iterating has never been easier:
 ```js
 // in ./scratch.js
 var nlp = require('compromise')
@@ -26,9 +27,9 @@ var doc = nlp('i am the very model of a modern major general')
 doc.debug()
 ```
 ```bash
-npm run watch
+$ npm run watch
 ```
-it's *pretty-pretty-pretty* nice.
+it's *pretty-pretty-pretty* nice :cloud: 
 
 ## Creating a Pull-Request:
 The goal of compromise is making a very small subset of nlp-tools that can be loaded into the browser trivially.
