@@ -1,4 +1,26 @@
-nlp_comp has a rule-based method guess the current form of a verb, and also transform it into *all* other forms of english verb. Yeah.
+a **Verb** is an action word or phrase that describes an action.
+
+A `#Verb` can also be tagged as:
+```coffee
+PastTense
+PresentTense
+FuturePerfect
+
+Infinitive
+Gerund
+Copula
+Modal 
+
+PerfectTense
+Pluperfect
+Participle
+
+PhrasalVerb
+Particle
+```
+
+## Verb Conjugation
+compromise has a rule-based method guess the current form of a verb, and also transform it into *all* other forms of english verb. Yeah.
 ```javascript
 nlp.verb("speak").conjugate();
 // { past: 'spoke',
@@ -28,7 +50,7 @@ It's able to get [high-80%'s](https://github.com/nlp-compromise/nlp_compromise/t
 
 If you find mis-conjugated verb, review [which rule](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/term/verb/conjugate/suffix_rules.js) is misbehaving, or if the verb is a unique, irregular form, add it to the [irregular verb list](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/data/irregular_verbs.js).
 
-## Verb Conjugation Issues:
+## Fixing Issues:
 to fix one-off errors in conjugations, the easiest way is to add to the irregular verbs list. Once the terms are tagged as a `#Verb`, a verbPhrase is pulled-apart into: 
 * auxiliaries (like 'will have had'), 
 * adverbs (like 'really'), 
