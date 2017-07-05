@@ -12,5 +12,5 @@ doc.values().toNumber().toOrdinal().out('text')
 
 doc = nlp('she came in 8th place')
 doc.values().toText().toCardinal().out('text')
-// 'ten'
+// 'eight'
 ```
