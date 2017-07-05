@@ -79,6 +79,23 @@ you can find the source for many of these selections [here](https://github.com/n
 
 checkout the [full API docs](http://compromise.cool/docs) for more information
 
+## Normalization:
+compromise has three levels of text normalisation:
+#### Text
+Ensures sane whitespace:
+* `nlp.person('Dr. John H. Smith').text()` -> 'Dr. John H. Smith'
+* `nlp.text('He ate the eggs.').text()` -> 'He ate the eggs.'
+
+#### Normal
+Removes punctuation, capitalisation, hyphens. Still valid & readable:
+* `nlp.person('Dr. John H. Smith').normal()` -> 'dr john h smith'
+* `nlp.text('He ate the eggs.').normal()` -> 'he ate the eggs'
+
+#### Root
+Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into being more robot-understandable:
+* `nlp.person('Dr. John H. Smith').root()` -> 'john smith'
+* `nlp.text('He ate the eggs.').root()` -> 'he eat the egg'
+
 ## Mutation & .clone()
 `compromise` was built to make both editing and matching of text documents easy. These two tasks are sometimes at conflict though, because when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
 
