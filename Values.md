@@ -1,6 +1,6 @@
-a **Value** is a number and optionally, a unit. 
+a **Value** is a number .. and optionally, a unit. 
 
-It can be one word, like `'4rth'` or many words, like `'four hundred thousand and eight tablespoons'`
+It can be one word, like `'4rth'` or many words, like `'minus four thousand and eight celsius'`
 
 they can be grabbed from a text with:
 ```js
