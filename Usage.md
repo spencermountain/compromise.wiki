@@ -1,7 +1,13 @@
-compromise aims to make interpreting and manipulating written text as easy and straightforward as possible.
+**compromise** really wants to be as easy and straightforward as possible.
 
-It also works under the constraint of being a single-file, immediate-use web-library, for cases appropriate for the accuracy and trade-offs of standard rule-based NLP.
-Unlike most NLP programs that run on the server, compromise is small-enough, and fast-enough to run in a website.
+It's a single-file, immediate-use javascript library, for cases appropriate for the accuracy and trade-offs of standard rule-based NLP.
+Unlike most NLP tools that run on the server, compromise is small-enough, and fast-enough to run in a website.
+
+#### Tutorials:
+* [Geocoding Social Conversations with NLP and JavaScript](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - Microsoft real-life-code
+* [Text Parsing With NLP Compromise Library](https://eventn.com/recipes/text-parsing-with-nlp-compromise) - Eventn Microservice Recipe
+* [Coding Chat Bots](https://www.youtube.com/watch?v=c_hmwFwvO0U) - KahWee Teng- JSConf.Asia 2016
+* [Programming with Text] - the coding train (older version)
 
 ```js
 var nlp = require('compromise'); // or nlp = window.nlp
