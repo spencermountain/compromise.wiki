@@ -4,6 +4,9 @@ It's built at runtime through conjugation and transformation of a [few seed data
 
 It's not intended to be used independently, as it is been diffed with the word-suffix rules, as to not offer redundant classification.
 
+Because **compromise** can conjugate all sorts of forms, it only needs to store one grammatical form.
+The lexicon was built using the [American National Corpus](http://www.americannationalcorpus.org/), then intersected with the regex rule-list. For example, it lists only 300 verbs, then blasts-out their 1200+ derived forms. You can augment this lexicon by passing in a custom one...
+
 # Adding words
 the lexicon can be dynamically updated and changed, to fit your application.
 ```javascript
