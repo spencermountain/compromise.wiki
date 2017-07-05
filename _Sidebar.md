@@ -25,13 +25,13 @@
 </p>
 <hr/>
 <p>
-  <a href="./Verb-Conjugation">Verbs</a>
+  <a href="./Verbs">Verbs</a>
 </p>
 <p>
-  <a href="./Noun-Inflection">Nouns</a>
+  <a href="./Nouns">Nouns</a>
 </p>
 <p>
-  <a href="./Value-Parsing">Numbers</a>
+  <a href="./Values">Numbers</a>
 </p>
 <p>
   <a href="./Dates">Dates</a>
