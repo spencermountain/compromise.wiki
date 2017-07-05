@@ -7,7 +7,7 @@ Unlike most NLP tools that run on the server, compromise is small-enough, and fa
 * [Geocoding Social Conversations with NLP and JavaScript](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - Microsoft real-life-code
 * [Text Parsing With NLP Compromise Library](https://eventn.com/recipes/text-parsing-with-nlp-compromise) - Eventn Microservice Recipe
 * [Coding Chat Bots](https://www.youtube.com/watch?v=c_hmwFwvO0U) - KahWee Teng- JSConf.Asia 2016
-* [Programming with Text] - the coding train (older version)
+* [Programming with Text](https://www.youtube.com/watch?v=tk_JGu2AbJY) - The Coding Train (older version)
 
 ```js
 var nlp = require('compromise'); // or nlp = window.nlp
