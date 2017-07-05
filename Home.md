@@ -3,14 +3,14 @@ no really, you're great.
 
 Welcome to `compromise`. We welcome all contributions, and help. 
 
-If you're looking for a fun open-source project to help-out with, join in.
+If you're looking for a fun open-source project to help-out with:
 * [hunt around for some bugs](http://compromise.cool/demos) (there's lots!) 
-* new developers should [write a couple tests :heart:](./Contributing) 
+* new devs should [write a buncha tests :heart:](./Contributing) 
 * library-users can **fix the docs**, [share your work](./Downstream_Projects), or 
-* javascripters can pickup a [Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
+* javascripters can [pickup a Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
 
 ## Asking for help:
-Please help us [avoid open-source-burnout :face_with_head_bandage:](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
+Please help us [:face_with_head_bandage: avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
 before requiring help:
 
  1. is your answer in the [official docs](http://compromise.cool/docs)?
