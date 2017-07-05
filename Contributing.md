@@ -1,4 +1,34 @@
-Cool!
+<div align="center">
+  <h4>:sunglasses::sunglasses::sunglasses::sunglasses:</h4>
+  <h4>
+    There's a lot of work to do 
+  </h4>
+  I mean it!
+</div>
+<p></p>
+
+to jump right in, take a look at the [TODOs](./Todo), or [open issues](https://github.com/nlp-compromise/compromise/issues).
+
+### Yup!
+```bash
+git clone https://github.com/nlp-compromise/compromise.git  #(or your fork)
+cd compromise
+npm install
+npm test
+```
+development and iterating has never been cooler:
+```js
+// in ./scratch.js
+var nlp = require('compromise')
+nlp.verbose('tagger');
+
+var doc = nlp('i am the very model of a modern major general')
+doc.debug()
+```
+```bash
+npm run watch
+```
+it's *pretty-pretty-pretty* nice.
 
 ## Creating a Pull-Request:
 The goal of compromise is making a very small subset of nlp-tools that can be loaded into the browser trivially.
