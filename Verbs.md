@@ -18,6 +18,8 @@ Participle
 PhrasalVerb
 Particle
 ```
+#### Phrasal Verbs
+'beef up' is one verb. (ie. It's not a direction of beefing.) But many false-positives are avoided - *sleep in* is treated as a verb, but *sleep out* is not. *Brighten up* is lumped into a verb-phrase, but *brighten down* is not.
 
 ## Verb Conjugation
 compromise has a rule-based method guess the current form of a verb, and also transform it into *all* other forms of english verb. Yeah.
@@ -50,7 +52,7 @@ It's able to get [high-80%'s](https://github.com/nlp-compromise/nlp_compromise/t
 
 If you find mis-conjugated verb, review [which rule](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/term/verb/conjugate/suffix_rules.js) is misbehaving, or if the verb is a unique, irregular form, add it to the [irregular verb list](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/data/irregular_verbs.js).
 
-## Fixing Issues:
+#### Fixing Issues:
 to fix one-off errors in conjugations, the easiest way is to add to the irregular verbs list. Once the terms are tagged as a `#Verb`, a verbPhrase is pulled-apart into: 
 * auxiliaries (like 'will have had'), 
 * adverbs (like 'really'), 
