@@ -1,3 +1,23 @@
+a **Value** is a number and optionally, a unit. 
+
+It can be one word, like `'4rth'` or many words, like `'four hundred thousand and eight tablespoons'`
+
+they can be grabbed from a text with:
+```js
+var nlp = require('compromise')
+var doc = nlp('it is my twenty seventh birthday')
+
+var values = doc.values()
+values.out('array')
+//['twenty seventh birthday']
+
+//or match individual terms with
+values = doc.match('#Value')
+values.out('array')
+//['twenty', 'seventh']
+```
+
+## Value parsing
 **compromise** can convert numbers like `seven hundred and twelve` to `712` and back.
 It can also convert cardinals like `seven` and ordinals like `seventh`, and back.
 
