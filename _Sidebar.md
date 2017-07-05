@@ -36,6 +36,9 @@
 <p>
   <a href="./Dates">Dates</a>
 </p>
+<p>
+  <a href="./Contractions">Contractions</a>
+</p>
 <hr/>
 <p>
   <a href="./Projects">Projects</a>
