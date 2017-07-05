@@ -21,13 +21,13 @@
   <a href="./Part-of-Speech-Tagging">Tagging</a>
 </p>
 <p>
-  <a href="./Value-Parsing">Number Parsing</a>
+  <a href="./Verb-Conjugation">Verbs</a>
 </p>
 <p>
-  <a href="./Verb-Conjugation">Verb Conjugation</a>
+  <a href="./Value-Parsing">Numbers</a>
 </p>
 <p>
-  <a href="./Noun-Inflection">Noun Inflection</a>
+  <a href="./Noun-Inflection">Nouns</a>
 </p>
 <hr/>
 <p>
