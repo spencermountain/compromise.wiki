@@ -1,3 +1,48 @@
+compromise aims to make interpreting and manipulating written text as easy and straightforward as possible.
+
+It also works under the constraint of being a single-file, immediate-use web-library, for cases appropriate for the accuracy and trade-offs of standard rule-based NLP.
+Unlike most NLP programs that run on the server, compromise is small-enough, and fast-enough to run in a website.
+
+```js
+var nlp = require('compromise'); // or nlp = window.nlp
+
+nlp('speak').verbs().conjugate();
+// [{ past: 'spoke',
+//   infinitive: 'speak',
+//   gerund: 'speaking',
+//   actor: 'speaker',
+//   present: 'speaks',
+//   future: 'will speak',
+//   perfect: 'have spoken',
+//   pluperfect: 'had spoken',
+//   future_perfect: 'will have spoken'
+// }]
+
+nlp('She sells seashells').sentences().toNegative().out('text')
+// 'She doesn't sell seashells'
+
+nlp('I fed the dog').replace('the #Noun', 'the cat').out('text')
+// 'I fed the cat'
+
+nlp('Tony Hawk did a kickflip').people().data();
+// [{ text: 'Tony Hawk' ..}]
+
+nlp('vacuum').nouns().article();
+// 'a'
+
+nlp('Tony Hawk').people().pronoun();
+// ['he']
+
+nlp('five hundred and sixty').values().toNumber();
+// 560
+
+nlp(my-friends-FanFic).topics().out('freq')
+// [ { count: 2523, text: 'ross' },
+//   { count: 1922, text: 'joey' },
+//   { count: 1876, text: 'monica' },
+//   ....
+```
+
 ## Subset Methods
 **compromise** tries to make it easy to 'zoom in' to specific parts of a text, and use them the same way you use anything - operate-on or collect sub-matches easily.
 
@@ -34,7 +79,7 @@ you can find the source for many of these selections [here](https://github.com/n
 
 checkout the [full API docs](http://compromise.cool/docs) for more information
 
-## Mutability
+## Mutation & .clone()
 `compromise` was built to make both editing and matching of text documents easy. These two tasks are sometimes at conflict though, because when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
 
 Most edits do mutate the original. Any time you change the text, like this, it mutates: 
@@ -53,7 +98,8 @@ r.out('text')
 //'he is really nice'
 ```
 
-# .clone()
+***
+
 calling `.clone()` removes all references to the parent object, so that no changes will pass-through:
 ```js
 var r = nlp('he is nice')
