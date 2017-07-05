@@ -1,4 +1,4 @@
-a **Value** is a number .. and optionally, a unit. 
+a **Value** is a number - and optionally, a unit (like 'percent' or 'watts'). 
 
 It can be one word, like `'4rth'` or many words, like `'minus four thousand and eight celsius'`
 
