@@ -21,7 +21,7 @@
   <a href="./Part-of-Speech-Tagging">Tagging</a>
 </p>
 <p>
-  <a href="./Match-Syntax">Matches</a>
+  <a href="./Match-Syntax">Matching</a>
 </p>
 <hr/>
 <p>
