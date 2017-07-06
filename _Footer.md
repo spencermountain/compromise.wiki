@@ -2,21 +2,21 @@
 <tr>
 
   <td>
-    <div align="center">👯</div>
+    <div align="center">🎉</div>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <a href="http://slack.compromise.cool/">Slack</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   </td>
 
   <td>
-    <div align="center">💻</div>
+    <div align="center">🤓</div>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <a href="http://compromise.cool/docs">API Docs</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   </td>
 
   <td>
-    <div align="center">🔰</div>
+    <div align="center">😕</div>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <a href="https://stackoverflow.com/questions/tagged/nlp-compromise">StackOverflow</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
