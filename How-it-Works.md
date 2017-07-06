@@ -63,7 +63,15 @@ This is non-destructive, as the `.out('text')` method will re-create the origina
 Because compromise makes no attempt at supporting other languages (yet!), it also normalizes some unicode-characters into ascii-variants (`Québec` -> `Quebec`, etc). This may be unfair, or non-semantic in some circumstances, but is usually ok.
 
 ## 4) [Part-of-Speech-Tagging](./Part-of-Speech-Tagging)
-then each sentence (or fragment) is tagged with parts-of-speech, or the role it plays in the sentence. This is a rather large process.
+After tokenizing its input, compromise begins to classify each term according to the role it plays in the sentence. This works, briefly, as follows:
+* **[[Lexicon]] lookup** for known-words and their most-frequent tag, like *'walk'*, or *'great britain'*
+* **Suffix/Regex patterns** to identify unknown words, like *'All mimsy were the borogoves'*
+* **Sentence-level post-processing** to identify mis-identified terms, like *'walk the walk' (`#Verb the #Noun`)
+* **[[Chunking|Tokenization]]** of neighbouring words, where appropriate
+* **Eventual fallback to Nouns** of unknown words, like *'lactobacillus'*
+it runs a few times, until settled. It's pretty quick.
+you can view the high-level source [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/tagger).
+
 
 ## 5) Matching and Subsets
 the resulting format, named `Text` is then ready to be queried and messed with. The [Matching](./Match-syntax) is a way to query for any particular part of the document, according to any patterns. A `.match()` will return just another `Text` object, pivoted according to the match (as discussed). 
