@@ -1,5 +1,5 @@
-<kbd>compromise</kbd> is a **rule-based** '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' english-language-processing library, that usually chooses the least-fancy solutions.
-We're proud of making the codebase as approachable as we can. There are complex computer-science, or linguistic jargon to learn before getting a handle on how things work. (no offence, lisp!)
+<kbd>compromise</kbd> is a *[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)* nlp library, that usually chooses the smallest, least-fancy solutions.
+We're proud of making the codebase as approachable as we can. There is seldom any fancy computer-science, or weird linguistic acronyms to learn before getting a handle on how things work. (no offence, lisp!)
 
 it was built by [finding common patterns](https://github.com/nlp-compromise/thumb) in random linguistic data (that we could find on the internet) then listing-out the exceptions, and iterating on community-bugs.
 
