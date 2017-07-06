@@ -1,6 +1,7 @@
-compromise has a useful `.out()` method that delivers data about the current information you're holding, in all sorts of different forms. A few different formats have been created to do this:
-```js
+at any time, and with any data, you can run the `.out()` method, which delivers meta-data about your current information, in all sorts of different forms. 
 
+A few different formats have been created, to be helpful:
+```js
 var doc = nlp("Wayne's World, party-time, excellent!");
 
 doc.out('text'); //pixel-perfect reproduction of original
