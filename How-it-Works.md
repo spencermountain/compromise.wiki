@@ -11,9 +11,11 @@ it was built by [finding common patterns](https://github.com/nlp-compromise/thum
   <p></p>
 </div>
 
-It's written in *ES6 javascript*, and compiled to ES5 with **Babel**. It is squashed into one-file with **browserify**. :heart: 
 
+It's written in *ES6 javascript*, and compiled to ES5 with **Babel**. It is squashed into one-file with **browserify**. :heart: 
+<div align="center">
 ok!
+</div>
 
 ## 1) Internal word data
 because file-size is huge a constraint on the web, we ship our lexicon in a very-engineered format.
@@ -67,11 +69,12 @@ After tokenizing its input, compromise begins to classify each term according to
 * **[[Lexicon]] lookup** for known-words and their most-frequent tag, like *'walk'*, or *'great britain'*
 * **Suffix/Regex patterns** to identify unknown words, like *'All mimsy were the borogoves'*
 * **Sentence-level post-processing** to identify mis-identified terms, like *'walk the walk' (`#Verb the #Noun`)
-* **[[Chunking|Tokenization]]** of neighbouring words, where appropriate
 * **Eventual fallback to Nouns** of unknown words, like *'lactobacillus'*
-it runs a few times, until settled. It's pretty quick.
-you can view the high-level source [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/tagger).
+Sometimes one rule will overwrite another. It runs a few times, until settled. It's pretty quick.
+you can view the high-level source [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/tagger/index.js).
 
+Each time a `Term` is tagged, compromise juggles things around, to make sure our understanding remains consistent. When something is tagged as a `#Person`, it will also add the tags `#Singular`, and `#Noun`.
+If the term was formerly understood as a `#Verb`, it will remove any tags that aren't consistent with `#Person`. You can see our rules about our tags in [./src/tagset](https://github.com/nlp-compromise/compromise/tree/master/src/tagset).
 
 ## 5) Matching and Subsets
 the resulting format, named `Text` is then ready to be queried and messed with. The [Matching](./Match-syntax) is a way to query for any particular part of the document, according to any patterns. A `.match()` will return just another `Text` object, pivoted according to the match (as discussed). 
@@ -84,5 +87,8 @@ You can look-through the [subset logic here](https://github.com/nlp-compromise/c
 
 #### Mutability
 after each change, the `Text` class ships a reference to the original object, so that it may make changes to the original, like `.match('#Adjectives').append('really')`. To prevent this behaviour, call `.clone()`
+
+## 5) Running, Testing, Debugging
+[now you're cooking with fire!](./Contributing)
 
 there we are. off you go!
