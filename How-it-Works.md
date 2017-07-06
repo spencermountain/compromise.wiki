@@ -1,8 +1,8 @@
-compromise is a **rule-based** '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' nlp library, that usually chooses the least-fancy solutions.
+<kbd>compromise</kbd> is a **rule-based** '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' english-language-processing library, that usually chooses the least-fancy solutions.
 
-There are no neural-nets, complex statistics, linguistic jargon, or obscure lisp-dialects to learn before getting a handle on it.
+We're proud of making the codebase as approachable as we can. There are *no neural-nets, complex statistics, linguistic jargon*, or *lisp-dialects* to learn before getting a handle on how things work.
 
-it was built by [finding common patterns](https://github.com/nlp-compromise/thumb) in random linguistic data we could find on the internet, then listing-out the exceptions, or iterating on bugs.
+it was built by [finding common patterns](https://github.com/nlp-compromise/thumb) in random linguistic data (that we could find on the internet) then listing-out the exceptions, and iterating on community-bugs.
 
 <div align="center">
   <div>ok i'll admit it,</div>
@@ -12,12 +12,17 @@ it was built by [finding common patterns](https://github.com/nlp-compromise/thum
   <p></p>
 </div>
 
-
-It is written in *es6* javascript, and compiled to *es5* with **Babel**, and squashed into one-file with **browserify**.
+It's written in *ES6 javascript*, and compiled to ES5 with **Babel**. It is squashed into one-file with **browserify**. :heart: 
 
 k, first- up,
 ## 1) Internal word data
-because file-size is huge a constraint on the web, we ship the lexicon in a very reduced format.
+because file-size is huge a constraint on the web, we ship our lexicon in a very-engineered format.
+
+**First**, try to use a suffix-pattern, or careful regex, instead of shipping a word. Most word-pattern data was learned using [nlp-thumb](https://github.com/nlp-compromise/thumb) on [wordnet](https://wordnet.princeton.edu/).
+
+**Second**, when the tagger doesn't find anything useful about a term, it falls-back to a Noun. This means that if we're careful, most of the time we don't need to actually ship nouns. Most dictionaries are about 70% nouns.
+
+And it comes to actually forming a list of known-words,
 * **First**, we compress all the word-data using [efrt](https://github.com/nlp-compromise/efrt) a trie-based compression library, optimised so that the data can 'pop' very quickly into a usable form.
 * **Second**, we ship only the infinitive form of verbs, the singular form of nouns, and the 'normal' form of adjectives - and then conjugate-out [all](./Verbs) [possible](./Nouns) [forms](./Adjectives) of these words, be it conjugations, inflections, and random obscure forms of each term.
 Using this strategy, we can get mid-90% of english words into about 35kb. You can see our data in [./src/lexicon](https://github.com/nlp-compromise/compromise/tree/master/src/lexicon), and re-compress it with `npm run pack`.
@@ -33,11 +38,14 @@ Text [
     Term {}
   ]
   Terms [
-    Term
-    Term
+    Term {}
+    Term {}
   ]
 ]
 ```
+If you input a novel, the `Terms` class will each be a sentence, be default. If you run `doc.match('one . three')`, the `Terms` class will be of three terms each.
+
+`Text` and `Terms` classes get subclassed by other forms, like 'Ngram', or `Person`, which include new functionality, (and occasionally overload some default methods).
 The advantage of this is that you can call any generic method, even if you're only looking at a subset of the document - and you can chain your logic endlessly.
 
 Originally we allowed simpler structures, if the user knew what they wanted: `nlp.adjective('cool')`, etc. The problem was, in the real-word, all inputs are messy, and need to be re-interpreted anyways. It became clear that the solution was to *parse and tag everything input* in a generic way:
@@ -49,15 +57,24 @@ nlp('mayor of chicago').nouns().toPlural()
 ```
 
 ## 3) Normalization
-./Normalization of each term into a computer-likeable, cleaned-up form (non-destructive)
+the `Term` class stores a lot of information about each term, and how it's used. Some of this meta-data involves more computer-readable versions of the text - lowercased, removing punctuation, possessives, and hyphenation, unicode, and so on.
+This is non-destructive, as the `.out('text')` method will re-create the original text pixel-perfectly.
+
+Because compromise makes no attempt at supporting other languages (yet!), it also normalizes some unicode-characters into ascii-variants (`Québec` -> `Quebec`, etc). This may be unfair, or non-semantic in some circumstances, but is usually ok.
 
 ## 4) [Part-of-Speech-Tagging](./Part-of-Speech-Tagging)
 then each sentence (or fragment) is tagged with parts-of-speech, or the role it plays in the sentence. This is a rather large process.
 
-the resulting format, named `Text` is then ready to be queried and messed with.
-* [Matching](./Match-syntax) - a subset of a Result is just a new Result object.
-* [Mutability](./mutability) - after each change, the `Result` class ships a reference to the original object, so that it may make changes to the original, like `.match('#Adjectives').append('really')`. To prevent this behaviour, call `.clone()`
+## 5) Matching and Subsets
+the resulting format, named `Text` is then ready to be queried and messed with. The [Matching](./Match-syntax) is a way to query for any particular part of the document, according to any patterns. A `.match()` will return just another `Text` object, pivoted according to the match (as discussed). 
 
-the declared-subsets, like `.people()`, or `.clauses()` are just wrappers around very careful `.match()` expressions.
+Because the original `Terms` object is broken by sentence, you cannot run a `.match()` across two sentences, without calling a `.concat()` method first.
+
+Because some parts of a sentence can be delicate to retrieve, compromise ships with a bunch of predefined-subsets, like `.people()`, `.nouns()` or `.quotations()`. These declared-subsets are just wrappers around very careful `.match()` expressions. They handle tricky-cases like clause-separations, and neighbouring POS tags.
+
+You can look-through the [subset logic here](https://github.com/nlp-compromise/compromise/tree/master/src/text/subset).
+
+#### Mutability
+after each change, the `Text` class ships a reference to the original object, so that it may make changes to the original, like `.match('#Adjectives').append('really')`. To prevent this behaviour, call `.clone()`
 
 there we are. off you go!
