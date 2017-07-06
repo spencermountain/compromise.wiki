@@ -89,6 +89,6 @@ You can look-through the [subset logic here](https://github.com/nlp-compromise/c
 after each change, the `Text` class ships a reference to the original object, so that it may make changes to the original, like `.match('#Adjectives').append('really')`. To prevent this behaviour, call `.clone()`
 
 ## 5) Running, Testing, Debugging
-[now you're cooking with fire!](./Contributing)
+[🔥 now you're cooking with fire!](./Contributing)
 
-there we are. off you go!
+there we are. [off you go](https://github.com/nlp-compromise/compromise/tree/master/src)!
