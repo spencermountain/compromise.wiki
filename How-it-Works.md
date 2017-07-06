@@ -1,6 +1,5 @@
 <kbd>compromise</kbd> is a **rule-based** '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' english-language-processing library, that usually chooses the least-fancy solutions.
-
-We're proud of making the codebase as approachable as we can. There are *no neural-nets, complex statistics, linguistic jargon*, or *lisp-dialects* to learn before getting a handle on how things work.
+We're proud of making the codebase as approachable as we can. There are complex computer-science, or linguistic jargon to learn before getting a handle on how things work. (no offence, lisp!)
 
 it was built by [finding common patterns](https://github.com/nlp-compromise/thumb) in random linguistic data (that we could find on the internet) then listing-out the exceptions, and iterating on community-bugs.
 
@@ -14,7 +13,8 @@ it was built by [finding common patterns](https://github.com/nlp-compromise/thum
 
 It's written in *ES6 javascript*, and compiled to ES5 with **Babel**. It is squashed into one-file with **browserify**. :heart: 
 
-k, first- up,
+ok!
+
 ## 1) Internal word data
 because file-size is huge a constraint on the web, we ship our lexicon in a very-engineered format.
 
