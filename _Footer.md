@@ -3,7 +3,7 @@
 
   <td>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="http://slack.compromise.cool/">Slack group</a>
+    <a href="http://slack.compromise.cool/">Slack</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   </td>
 
