@@ -1,13 +1,33 @@
-**compromise** really wants to be as easy and straightforward as possible.
+we built **compromise** to be the easiest way to handle, and understand natural english text.
+It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia.org/wiki/Rule-based_system), meaning it is small, and fast-enough to be included easily in a website, and run on keypress.
 
-It's a single-file, immediate-use javascript library, for cases appropriate for the accuracy and trade-offs of standard rule-based NLP.
-Unlike most NLP tools that run on the server, compromise is small-enough, and fast-enough to run in a website.
-
-#### Tutorials:
+### Tutorials:
 * [Geocoding Social Conversations with NLP and JavaScript](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - Microsoft real-life-code
 * [Text Parsing With NLP Compromise Library](https://eventn.com/recipes/text-parsing-with-nlp-compromise) - Eventn Microservice Recipe
 * [Coding Chat Bots](https://www.youtube.com/watch?v=c_hmwFwvO0U) - KahWee Teng- JSConf.Asia 2016
 * [Programming with Text](https://www.youtube.com/watch?v=tk_JGu2AbJY) - The Coding Train (older version)
+
+### Basic Usage:
+```js
+var nlp = require('compromise')
+var parsed = nlp('Now this is a story all about how..')
+```
+The text you enter is immediately
+[parsed into sentences,
+tokenized into terms](./Tokenization), 
+[internally normalized](./Normalization), 
+and [part-of-speech tagged](./Part-of-Speech-Tagging).
+This all happens pretty quickly. You can parse a big document in [a few seconds](./Speed).
+to see the whole-thing:
+
+```js
+console.log(parsed.out('tags'))
+//or to pretty-print the terminal:
+parsed.debug()
+console.log(parsed.out('tags'))
+//or to pretty-print the terminal:
+parsed.debug()
+```
 
 ```js
 var nlp = require('compromise'); // or nlp = window.nlp
