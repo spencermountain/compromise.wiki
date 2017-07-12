@@ -10,16 +10,16 @@ It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia
 ### Basic Usage:
 ```js
 var nlp = require('compromise')
-var parsed = nlp('Now this is a story all about how..')
+var doc = nlp('Now this is a story all about how..')
 ```
-The text you enter is immediately
-[parsed into sentences,
+The text you enter is immediately:
+* [parsed into sentences,
 tokenized into terms](./Tokenization), 
-[internally normalized](./Normalization), 
-and [part-of-speech tagged](./Part-of-Speech-Tagging).
+* [internally normalized](./Normalization), 
+* and [part-of-speech tagged](./Part-of-Speech-Tagging).
 This all happens pretty quickly. You can parse a big document in [a few seconds](./Speed).
-to see the whole-thing:
 
+to see the whole-thing:
 ```js
 console.log(parsed.out('tags'))
 //or to pretty-print the terminal:
@@ -27,8 +27,34 @@ parsed.debug()
 console.log(parsed.out('tags'))
 //or to pretty-print the terminal:
 parsed.debug()
+//   --
+//   'Now'                        - Preposition
+//   'this'                       - Determiner
+//   'is'                         - Copula, Verb, VerbPhrase, PresentTense
+//   'a'                          - Determiner
+//   'story'                      - Singular, Noun
+//   ...
 ```
-
+These .out() methods are handy, while we're at it:
+```js
+parsed.out('text') //character-perfect output
+parsed.out('normal') //cleaned-up text format
+parsed.out('terms') //individual-word data
+parsed.out('html') //sanitized, formatted html
+```
+but they become more interesting when you grab **a subset** of the text:
+```js
+parsed.verbs().out('array') // ['is']
+parsed.people().out('json') // [ ]
+parsed.nouns().out('topk')
+//[{text:'story', count:1},
+//{text:'life', count:1}]
+parsed.verbs().out('array') // ['is']
+parsed.people().out('json') // [ ]
+parsed.nouns().out('topk')
+//[{text:'story', count:1},
+//{text:'life', count:1}]
+```
 ```js
 var nlp = require('compromise'); // or nlp = window.nlp
 
