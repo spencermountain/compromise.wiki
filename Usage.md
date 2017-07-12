@@ -1,4 +1,4 @@
-we built **compromise** to be the easiest way to handle, and understand natural english text.
+**compromise** was built to be an easy way to handle and understand natural english text.
 It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia.org/wiki/Rule-based_system), meaning it is small, and fast-enough to be included easily in a website, and run on keypress.
 
 ### Tutorials:
@@ -13,23 +13,25 @@ var nlp = require('compromise')
 var doc = nlp('Now this is a story all about how..')
 ```
 The text you enter is immediately:
-* [parsed into sentences and into terms](./Tokenization)
+* [parsed into sentences and terms](./Tokenization)
 * [internally normalized](./Normalization),
 * [part-of-speech tagged](./Part-of-Speech-Tagging)
 
 This all happens pretty quickly. You can parse a large novel in [a second or two](./Speed).
 
-you can always get your text back out, doing:
+get your text back out anytime with:
 ```js
 doc.out('text')
+// 'Now this is a story all about how..'
 ```
 
-but to see the stuff it figured-out:
+or get some meta-data:
 ```js
-console.log(parsed.out('tags'))
+var arr=parsed.out('tags')
+console.log(arr)
 //[ {text:'Now', tags:['Preposition']}, ... ]
 
-//or to pretty-print it in the terminal:
+// or pretty-print it in the terminal:
 parsed.debug()
 //   'Now'           - Preposition
 //   'this'          - Determiner
@@ -74,23 +76,55 @@ clone.out('text') //'I do not care...'
 main.out('text')  //'I don't care...'
 ```
 
-### Grabbing parts of a text
-'zooming-in' to a part of a text that you want is a fun thing to do, and shouldn't require any `for loops` or (much) linguistic jargon.
+### .match()
+compromise lets you find, and then operate-on, any part of the document, as easily as possible. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for loops` or (much) linguistic jargon.
 
-All subsets of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
-
+Any parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
+This involves a custom (but easy) syntax for looking-up terms, based on regular-expressions:
 ```js
-var doc = nlp(freshPrince)
-
-doc.places()
-//['West Philidelphia', 'Bel-Air']
-
-doc.match('a couple of #Noun').match('Plural')
-//[ 'guys' ]
-
-doc.contractions().length
-// 11
+let m = nlp('meaningful october baseball!!')
+//these return the same thing:
+m.match('october baseball')     //normalized-term lookup
+m.match('october #Noun')        //tag-lookup
+m.match('#Date .')              //any-match
+m.match('#Month (baseball|softball)') //1-of-match
+m.match('#Adverb? #Date #Noun') //optional match
+m.match('#Noun+')               //consecutive matches
 ```
+you find more details about the syntax [here](./Match-Syntax)
+
+.match() statements can also be used like a filter with .has()
+```js
+let all = nlp( headlines )
+headlines.length //43,000
+​
+let listicles= all.has('#Value #Adjective #Plural')
+listicles.found //true
+listicles.random(2).out('array')
+// ["5 inspiring dogs, who just can't take it anymore!",
+//  "You'll love these seven incredible tips!" ]
+```
+**.match()** works well with the **.replace()** and **.remove()** methods:
+```js
+let polite = nlp( politeText )
+//make the text meaner
+polite.replace('you perhaps? (can|may|could)', 'you better')
+polite.match('#Adjective').append('as hell')
+polite.match('in my #Adjective? opinion').remove()
+```
+
+it also works nicely with the **.tag()** method:
+```js
+doc.match('captain of the .{2,5} team').tag('#Person')
+​
+doc.match('who is on #Ordinal').firstTerm().tag('#Person')
+​
+doc.match('yes plz').tag('#FooBar')//use a custom tag
+```
+tag() will accept anything,
+but the built-in tags will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
+
+### Grabbing parts of a text
 you can match any pattern you want with the [.match() syntax](./Match-Syntax),
 but for the most-common things,
 it comes built-in with some pre-tweaked selectors:
@@ -152,51 +186,7 @@ r.match('(east|west) #Place').out('normal')
 in some ways, this resembles a regular-expression, but with grammatical information available 🎈
 
 
-### .match()
-compromise lets you find, and then operate-on, any part of the document, as easily as possible.
-This involves a custom (but easy) syntax for looking-up terms, based partly on regular-expressions:
-```js
-let m = nlp('meaningful october baseball!!')
-//these return the same thing:
-m.match('october baseball')     //normalized-term lookup
-m.match('october #Noun')        //tag-lookup
-m.match('#Date .')              //any-match
-m.match('#Month (baseball|softball)') //1-of-match
-m.match('#Adverb? #Date #Noun') //optional match
-m.match('#Noun+')               //consecutive matches
-```
-you find more details about the syntax [here](./Match-Syntax)
 
-.match() statements can also be used like a filter with .has()
-```js
-let all = nlp( headlines )
-headlines.length //43,000
-​
-let listicles= all.has('#Value #Adjective #Plural')
-listicles.found //true
-listicles.random(2).out('array')
-// ["5 inspiring dogs, who just can't take it anymore!",
-//  "You'll love these seven incredible tips!" ]
-```
-**.match()** works well with the **.replace()** and **.remove()** methods:
-```js
-let polite = nlp( politeText )
-//make the text meaner
-polite.replace('you perhaps? (can|may|could)', 'you better')
-polite.match('#Adjective').append('as hell')
-polite.match('in my #Adjective? opinion').remove()
-```
-
-it also works nicely with the **.tag()** method:
-```js
-doc.match('captain of the .{2,5} team').tag('#Person')
-​
-doc.match('who is on #Ordinal').firstTerm().tag('#Person')
-​
-doc.match('yes plz').tag('#FooBar')//use a custom tag
-```
-tag() will accept anything,
-but the built-in tags will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
 
 ### Extending
 There will never be a perfect interpretation for every use of a language. Not by a long shot.
