@@ -151,6 +151,96 @@ r.match('(east|west) #Place').out('normal')
 ```
 in some ways, this resembles a regular-expression, but with grammatical information available 🎈
 
+
+### .match()
+compromise lets you find, and then operate-on, any part of the document, as easily as possible.
+This involves a custom (but easy) syntax for looking-up terms, based partly on regular-expressions:
+```js
+let m = nlp('meaningful october baseball!!')
+//these return the same thing:
+m.match('october baseball')     //normalized-term lookup
+m.match('october #Noun')        //tag-lookup
+m.match('#Date .')              //any-match
+m.match('#Month (baseball|softball)') //1-of-match
+m.match('#Adverb? #Date #Noun') //optional match
+m.match('#Noun+')               //consecutive matches
+```
+you find more details about the syntax [here](./Match-Syntax)
+
+.match() statements can also be used like a filter with .has()
+```js
+let all = nlp( headlines )
+headlines.length //43,000
+​
+let listicles= all.has('#Value #Adjective #Plural')
+listicles.found //true
+listicles.random(2).out('array')
+// ["5 inspiring dogs, who just can't take it anymore!",
+//  "You'll love these seven incredible tips!" ]
+```
+**.match()** works well with the **.replace()** and **.remove()** methods:
+```js
+let polite = nlp( politeText )
+//make the text meaner
+polite.replace('you perhaps? (can|may|could)', 'you better')
+polite.match('#Adjective').append('as hell')
+polite.match('in my #Adjective? opinion').remove()
+```
+
+it also works nicely with the **.tag()** method:
+```js
+doc.match('captain of the .{2,5} team').tag('#Person')
+​
+doc.match('who is on #Ordinal').firstTerm().tag('#Person')
+​
+doc.match('yes plz').tag('#FooBar')//use a custom tag
+```
+tag() will accept anything,
+but the built-in tags will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
+
+### Extending
+There will never be a perfect interpretation for every use of a language. Not by a long shot.
+
+For this reason, compromise supports all-sorts of customization and wrangling.
+The simplest way is to pass-in words that you know about in advance:
+```js
+var lexicon = {
+  'dorritos':'Noun'
+}
+var r = nlp('blend 2tbsp of dorritos', lexicon)
+r.nouns().out()
+//'dorritos'
+```
+You can make-up your own tags, too
+
+```js
+var lexicon = {
+  'dorritos':'Chip'
+}
+var r = nlp('blend 2 tbsp of dorritos', lexicon)
+r.match('#Value #Unit of #Chip').out()
+//'2 tbsp of dorritos'
+```
+or, you can always change the tags afterwards, 'in post':
+```js
+var s = nlp('time flies like an arrow')
+s.match('like (a|an) #Noun').tag('#Infinitive . #Noun')
+```
+Note that compromise is somewhat-clever about avoiding contradiction:
+```js
+var a = nlp('april')
+a.tag('FemaleName')
+//(Noun, Singular, Person, FemaleName)
+​
+//custom tags are cool-beans:
+a.tag('Foo')
+//(Noun, Singular, Person, FemaleName, Foo)
+​
+//Month cannot be a Person
+a.tag('Month')
+//(Noun, Singular, Date, Month, Foo)
+```
+
 ### More Examples
 ```js
 var nlp = require('compromise'); // or nlp = window.nlp
@@ -192,41 +282,6 @@ nlp(my-friends-FanFic).topics().out('freq')
 //   ....
 ```
 
-## Subset Methods
-**compromise** tries to make it easy to 'zoom in' to specific parts of a text, and use them the same way you use anything - operate-on or collect sub-matches easily.
-
-you can use the [.match() syntax](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) to grab any arbitary text or grammatical pattern, but for ease of use, we've defined a few-dozen of the most-common matches - complete with _pretty-careful_ attention to their details and idiosyncracies.
-
-these include:
-```coffee
-.contractions()
-.dates()
-.ngrams()
-.nouns()
-.sentences()
-.people()
-.values()
-.verbs()
-.acronyms()
-.adjectives()
-.adverbs()
-.clauses()
-.hashTags()
-.startGrams()
-.endGrams()
-.organizations()
-.phoneNumbers()
-.places()
-.questions()
-.quotations()
-.statements()
-.terms()
-.topics()
-.urls()
-```
-you can find the source for many of these selections [here](https://github.com/nlp-compromise/compromise/blob/master/src/result/subsets.js)
-
-checkout the [full API docs](http://compromise.cool/docs) for more information
 
 ## Normalization:
 compromise has three levels of text normalisation:
