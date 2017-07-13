@@ -31,7 +31,7 @@ or plunder some meta-data,
 ```js
 var arr = parsed.out('tags')
 console.log(arr)
-//[ {text: 'Now', normal: 'now', tags: ['Preposition']}, ... ]
+//[ {text: 'Now', normal: 'now', tags: ['Preposition'] }, ... ]
 
 // or pretty-print it in the terminal:
 parsed.debug()
@@ -55,32 +55,34 @@ parsed.nouns().out('freq')
 //{text:'life', count:1}]
 ```
 
-apply whatever changes you want:
+make whatever changes you want:
 ```js
 var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
+
 weezer.people().toUpperCase()
 weezer.out('text')
-//"Uh-oh and you're MARY-TYLER MOORE"
+// "Uh-oh and you're MARY-TYLER MOORE"
 
 //or inline,
 weezer.people().dehyphenate().all().out()
-//"Uh-oh and you're MARY TYLER MOORE"
+// "Uh-oh and you're MARY TYLER MOORE"
 ```
 
 ## [.match()](./Match-Syntax)
-yeah, **.match()** is cool. It lets you find, and play-with, any part of the document.
+yeah, **.match()** is cool. It lets you grab parts of the document.
 
-**'Zooming-in'** to matching parts of the text is a fun thing to do, and doesn't require any `for-loops` or (much) linguistic jargon.
+**'Zooming-in'** to parts of the text is a fun thing to do, and doesn't require `for-loops` or linguistic jargon.
 
-All parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
+All selections, even if it's just one word, share the same API as the whole document - so you can chain your stuff together in mad fashion.
 
-This involves a custom (but easy) syntax for looking-up terms, based on regular-expressions:
+This involves a [custom](./Match-Syntax) (but easy) syntax for looking-up terms, based on regular-expressions:
 ```js
-let r = nlp('in West-Philidelphia, born and raised..')
+var r = nlp('in West-Philidelphia, born and raised..')
+
 r.match('(east|west) #Place').out('normal')
 //'west philidelphia'
 
-let m = nlp('meaningful october baseball!!')
+var m = nlp('meaningful october baseball!!')
 //these return the same thing:
 m.match('october baseball')     //normalized-term lookup
 m.match('october #Noun')        //tag-lookup
@@ -93,17 +95,17 @@ you find more details about the syntax [here](./Match-Syntax)
 
 the match-syntax can also be used to filter-down selections, with **.has()**
 ```js
-let all = nlp( headlines )
+var all = nlp( headlines )
 all.length //43,000
 ​
-let justListicles= all.has('#Value #Adjective #Plural')
+var justListicles= all.has('#Value #Adjective #Plural')
 justListicles.random(2).out('array')
 // ["5 inspiring dogs, who just can't take it anymore!",
 //  "You'll love these seven incredible tips!" ]
 ```
 it works well with the **.replace()** and **.remove()** methods:
 ```js
-let polite = nlp( politeText )
+var polite = nlp( politeText )
 //make the text meaner
 polite.replace('you perhaps? (can|may|could)', 'you better')
 polite.match('#Adjective').append('as hell')
@@ -118,12 +120,10 @@ doc.match('who is on #Ordinal').firstTerm().tag('#Person')
 ​
 doc.match('yes plz').tag('#FooBar')//use a custom tag
 ```
-tag() will accept anything,
-but the [built-in tags](./Tagset) will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
+tag words as anything, but only the [built-in tags](./Tagset) have fancy logical things, like ensuring a Noun is never a Verb, and so on.
 
 ## [Selection methods](./Subsets)
-you can match any pattern you want with match(), but
-compromise comes built-in with some pre-tweaked selectors, for the most common tasks:
+compromise comes built-in with some pre-tweaked selectors, for the most common lookups:
 ```js
 var nlp = require('compromise')
 var doc = nlp( myManuscript )
@@ -136,15 +136,15 @@ doc.adjectives() // 'nice', 'juicy'
 doc.dates()      // 'Tuesday Sept. 4rth'
 ​
 //and a lot more niche ones:
-doc.hashtags()      //#Belieber
-doc.phoneNumbers()  //'1 (800) 555-4796'
-doc.lists()         //'truly, madly, deeply'
-doc.clauses()     //'i would', 'but you're on my foot'
-doc.questions()     //'how the?'
+doc.hashtags()      // #Belieber
+doc.phoneNumbers()  // '1 (800) 555-4796'
+doc.lists()         // 'truly, madly, deeply'
+doc.clauses()       // 'i would', 'but you're on my foot'
+doc.questions()     // 'how the?'
 ```
 you can see all of them in the [api documentation](http://compromise.cool/docs)
 
-These subsets also provide more methods, for their clever, niche behaviors:
+These subsets provide additional methods, for their clever, niche behaviors:
 ```js
 //nouns can do this:
 doc.nouns().toPlural()   //'dinosaurs'
@@ -175,9 +175,9 @@ doc.acronyms().normalize()
 ```
 
 ## Extending
-There's never one interpretation of a human language, not by a long shot.
+There's not one interpretation of a human language, not by a long shot.
 
-For this reason, compromise supports a ton of customization and wrangling-down.
+For this reason, compromise supports customization and wrangling.
 
 The simplest way is to pass-in words that you know about in advance:
 ```js
@@ -220,28 +220,28 @@ a.tag('Month')
 
 ## Normalization:
 internally, there's three levels of text normalisation:
-* ***Text***
-Ensures sane whitespace:
+* ***Text*** - Pixel-perfect input text re-construction
 ```js
 nlp.person('Dr. John H. Smith').out('text')
 // 'Dr. John H. Smith'
+
 nlp.text('He ate the eggs.').out('text')
 // 'He ate the eggs.'
 ```
-* ***Normal***
-Removes punctuation, capitalisation, hyphens. Still valid & readable:
+* ***Normal*** - Trims whitespace, removes (some) punctuation, handles capitalisation, hyphens. Supposed to stay valid & human-readable:
 ```js
 nlp.person('Dr. John H. Smith').out('normal')
 //'dr john h smith'
+
 nlp.text('He ate the eggs.').out('normal')
 //'he ate the eggs'
 ```
 
-* ***Root***
-Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into being more robot-understandable:
+* ***Root*** - Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into being more robot-understandable:
 ```js
 nlp.person('Dr. John H. Smith').out('root')
 // 'john smith'
+
 nlp.text('He ate the eggs.').out('root')
 // 'he eat the egg'
 ```
@@ -249,9 +249,10 @@ nlp.text('He ate the eggs.').out('root')
 ## Mutation & .clone()
 when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
 
-Sometimes you're changing part of a document, but don't want the rest of the document changed at all:
+Sometimes you're changing part of a document, but don't want the rest of the document effected at all:
 ```js
 var main = nlp("I don't care what they say about us, anyway")
+
 //make a quick copy:
 var clone = main.clone()
 clone.contractions().expand() //make a change on it
@@ -260,7 +261,7 @@ clone.out('text') //'I do not care...'
 main.out('text')  //'I don't care...'
 ```
 
-Most edits do mutate the original. Any time you change the text, like this, it mutates:
+Any time you change the text, like this, it mutates:
 ```js
 var r=nlp('I don\'t know what we\'re yelling about')
 r.match('yelling about').toUpperCase()
@@ -275,7 +276,7 @@ r.match('#Adjectives').append('really')
 r.out('text')
 //'he is really nice'
 ```
-calling `.clone()` removes all references to the parent object, so that no changes will pass-through:
+calling `.clone()` removes all references to the parent object, so that no changes pass-through:
 ```js
 var r = nlp('he is nice')
 var myR = r.clone()
@@ -286,7 +287,7 @@ r.out('text')
 //'he is nice'
 ```
 
-## More Examples
+## Examples 🙌
 ```js
 var nlp = require('compromise');
 
