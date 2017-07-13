@@ -29,9 +29,9 @@ doc.out('text')
 
 or plunder some meta-data,
 ```js
-var arr=parsed.out('tags')
+var arr = parsed.out('tags')
 console.log(arr)
-//[ {text:'Now', tags:['Preposition']}, ... ]
+//[ {text: 'Now', normal: 'now', tags: ['Preposition']}, ... ]
 
 // or pretty-print it in the terminal:
 parsed.debug()
@@ -42,7 +42,7 @@ parsed.debug()
 //   'story'         - Singular, Noun
 ```
 
-use these [.out()](./Output) methods also, when you grab various parts of the text...
+reach in and grab parts of the text:
 ```js
 parsed.verbs().out('array')
 // ['is']
@@ -55,7 +55,7 @@ parsed.nouns().out('freq')
 //{text:'life', count:1}]
 ```
 
-Once you've got these parts of your text, you can apply whatever changes you want:
+apply whatever changes you want:
 ```js
 var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
 weezer.people().toUpperCase()
@@ -68,7 +68,7 @@ weezer.people().dehyphenate().all().out()
 ```
 
 ## [.match()](./Match-Syntax)
-yeah, **.match()** is cool. It lets you find, and play-with, any part of the document. 
+yeah, **.match()** is cool. It lets you find, and play-with, any part of the document.
 
 **'Zooming-in'** to matching parts of the text is a fun thing to do, and doesn't require any `for-loops` or (much) linguistic jargon.
 
