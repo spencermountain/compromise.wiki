@@ -7,7 +7,7 @@ It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia
 * [Coding Chat Bots](https://www.youtube.com/watch?v=c_hmwFwvO0U) - KahWee Teng- JSConf.Asia 2016
 * [Programming with Text](https://www.youtube.com/watch?v=tk_JGu2AbJY) - The Coding Train (older version)
 
-### General Usage:
+## General Usage:
 ```js
 var nlp = require('compromise') // (or window.nlp)
 var doc = nlp('Now this is a story all about how..')
@@ -76,7 +76,7 @@ clone.out('text') //'I do not care...'
 main.out('text')  //'I don't care...'
 ```
 
-### [.match()](./Match-Syntax)
+## [.match()](./Match-Syntax)
 **.match()** is cool. it lets you find, and then operate-on, any part of the document, pretty easily. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
 
 All parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
@@ -131,9 +131,9 @@ doc.match('yes plz').tag('#FooBar')//use a custom tag
 tag() will accept anything,
 but the [built-in tags](./Tagset) will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
 
-### helper-methods
-you can match any pattern you want with the [match() syntax,
-it comes built-in with some pre-tweaked selectors, for the most common operations:
+### [helper-methods](./Subsets)
+you can always match any pattern you want with the match() syntax, but
+compromise comes built-in with some pre-tweaked selectors, for the most common things people want:
 ```js
 var nlp = require('compromise')
 var doc = nlp( myManuscript )
@@ -184,10 +184,10 @@ doc.acronyms().normalize()
 //'F.B.I' -> 'FBI'
 ```
 
-### Extending
-There will never be a perfect interpretation for every use of a language. Not by a long shot.
+## Extending
+There's never one interpretation in a human language, not by a long shot.
 
-For this reason, compromise supports all-sorts of customization and wrangling.
+For this reason, compromise supports a ton of customization and wrangling.
 
 The simplest way is to pass-in words that you know about in advance:
 ```js
@@ -226,48 +226,6 @@ a.tag('Foo')
 a.tag('Month')
 //(Noun, Singular, Date, Month, Foo)
 ```
-
-### More Examples
-```js
-var nlp = require('compromise');
-
-nlp('speak').verbs().conjugate();
-// [{ past: 'spoke',
-//   infinitive: 'speak',
-//   gerund: 'speaking',
-//   actor: 'speaker',
-//   present: 'speaks',
-//   future: 'will speak',
-//   perfect: 'have spoken',
-//   pluperfect: 'had spoken',
-//   future_perfect: 'will have spoken'
-// }]
-
-nlp('She sells seashells').sentences().toNegative().out('text')
-// 'She doesn't sell seashells'
-
-nlp('I fed the dog').replace('the #Noun', 'the cat').out('text')
-// 'I fed the cat'
-
-nlp('Tony Hawk did a kickflip').people().data();
-// [{ text: 'Tony Hawk' ..}]
-
-nlp('vacuum').nouns().article();
-// 'a'
-
-nlp('Tony Hawk').people().pronoun();
-// ['he']
-
-nlp('five hundred and sixty').values().toNumber();
-// 560
-
-nlp(my-friends-FanFic).topics().out('freq')
-// [ { count: 2523, text: 'ross' },
-//   { count: 1922, text: 'joey' },
-//   { count: 1876, text: 'monica' },
-//   ....
-```
-
 
 ## Normalization:
 compromise has three levels of text normalisation:
@@ -316,4 +274,45 @@ myR.out('text')
 //'he is really nice'
 r.out('text')
 //'he is nice'
+```
+
+## More Examples
+```js
+var nlp = require('compromise');
+
+nlp('speak').verbs().conjugate();
+// [{ past: 'spoke',
+//   infinitive: 'speak',
+//   gerund: 'speaking',
+//   actor: 'speaker',
+//   present: 'speaks',
+//   future: 'will speak',
+//   perfect: 'have spoken',
+//   pluperfect: 'had spoken',
+//   future_perfect: 'will have spoken'
+// }]
+
+nlp('She sells seashells').sentences().toNegative().out('text')
+// 'She doesn't sell seashells'
+
+nlp('I fed the dog').replace('the #Noun', 'the cat').out('text')
+// 'I fed the cat'
+
+nlp('Tony Hawk did a kickflip').people().data();
+// [{ text: 'Tony Hawk' ..}]
+
+nlp('vacuum').nouns().article();
+// 'a'
+
+nlp('Tony Hawk').people().pronoun();
+// ['he']
+
+nlp('five hundred and sixty').values().toNumber();
+// 560
+
+nlp(my-friends-FanFic).topics().out('freq')
+// [ { count: 2523, text: 'ross' },
+//   { count: 1922, text: 'joey' },
+//   { count: 1876, text: 'monica' },
+//   ....
 ```
