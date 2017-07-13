@@ -1,5 +1,6 @@
-**compromise** was built to be an easy way to handle and understand natural english text.
-It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia.org/wiki/Rule-based_system), meaning it is small, and fast-enough to be included easily in a website, and run on keypress.
+compromise was built to handle and understand english text in a simple way.
+
+It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia.org/wiki/Rule-based_system), meaning it is small and fast-enough to be run easily in a website, and called on keypress.
 
 ### Tutorials:
 * [Geocoding Social Conversations with NLP and JavaScript](https://www.microsoft.com/reallifecode/2017/06/06/geocoding-social-conversations-nlp-javascript/) - Microsoft real-life-code
@@ -7,9 +8,10 @@ It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia
 * [Coding Chat Bots](https://www.youtube.com/watch?v=c_hmwFwvO0U) - KahWee Teng- JSConf.Asia 2016
 * [Programming with Text](https://www.youtube.com/watch?v=tk_JGu2AbJY) - The Coding Train (older version)
 
-## General Usage:
+## Easy-come, easy-go:
 ```js
 var nlp = require('compromise') // (or window.nlp)
+
 var doc = nlp('Now this is a story all about how..')
 ```
 The text you enter is immediately:
@@ -17,7 +19,7 @@ The text you enter is immediately:
 * [internally normalized](./Normalization),
 * [part-of-speech tagged](./Part-of-Speech-Tagging)
 
-This all happens pretty quickly. You can parse a large novel in [a second or two](./Speed).
+This all happens pretty quickly. You can parse a sentence [in a millisecond or two](./Speed), or a large novel in a few seconds.
 
 get your text back out anytime with:
 ```js
@@ -25,7 +27,7 @@ doc.out('text')
 // 'Now this is a story all about how..'
 ```
 
-or get some meta-data:
+or grab some meta-data,
 ```js
 var arr=parsed.out('tags')
 console.log(arr)
@@ -40,7 +42,7 @@ parsed.debug()
 //   'story'         - Singular, Noun
 ```
 
-These [.out()](./Output) methods are handy, but they really become interesting when you grab **a subset** of the text...
+These [.out()](./Output) methods are handy also, when you grab **a subset** of the text...
 ```js
 parsed.verbs().out('array')
 // ['is']
@@ -53,7 +55,7 @@ parsed.nouns().out('freq')
 //{text:'life', count:1}]
 ```
 
-Once you've grabbed these parts of your text, you can also transform them:
+Once you've got these parts of your text, you can easily change them:
 ```js
 var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
 weezer.people().toUpperCase()
@@ -64,17 +66,6 @@ weezer.out('text')
 weezer.people().dehyphenate().all().out()
 //"Uh-oh and you're MARY TYLER MOORE"
 ​```
-
-Sometimes you're changing part of a document, but don't want the rest of the document changed at all:
-```js
-var main = nlp("I don't care what they say about us, anyway")
-//make a quick copy:
-var clone = main.clone()
-clone.contractions().expand() //make a change on it
-​
-clone.out('text') //'I do not care...'
-main.out('text')  //'I don't care...'
-```
 
 ## [.match()](./Match-Syntax)
 **.match()** is cool. it lets you find, and then operate-on, any part of the document, pretty easily. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
@@ -245,7 +236,18 @@ Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into
 * `nlp.text('He ate the eggs.').root()` -> 'he eat the egg'
 
 ## Mutation & .clone()
-`compromise` was built to make both editing and matching of text documents easy. These two tasks are sometimes at conflict though, because when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
+when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
+
+Sometimes you're changing part of a document, but don't want the rest of the document changed at all:
+```js
+var main = nlp("I don't care what they say about us, anyway")
+//make a quick copy:
+var clone = main.clone()
+clone.contractions().expand() //make a change on it
+​
+clone.out('text') //'I do not care...'
+main.out('text')  //'I don't care...'
+```
 
 Most edits do mutate the original. Any time you change the text, like this, it mutates:
 ```js
