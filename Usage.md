@@ -68,7 +68,9 @@ weezer.people().dehyphenate().all().out()
 ```
 
 ## [.match()](./Match-Syntax)
-yeah, **.match()** is cool. It lets you find, and play-with, any part of the document. **'Zooming-in'** to matching parts of the text is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
+yeah, **.match()** is cool. It lets you find, and play-with, any part of the document. 
+
+**'Zooming-in'** to matching parts of the text is a fun thing to do, and doesn't require any `for-loops` or (much) linguistic jargon.
 
 All parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
 
@@ -119,7 +121,7 @@ doc.match('yes plz').tag('#FooBar')//use a custom tag
 tag() will accept anything,
 but the [built-in tags](./Tagset) will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
 
-### [Selection methods](./Subsets)
+## [Selection methods](./Subsets)
 you can match any pattern you want with match(), but
 compromise comes built-in with some pre-tweaked selectors, for the most common tasks:
 ```js
