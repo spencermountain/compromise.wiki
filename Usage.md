@@ -174,7 +174,7 @@ doc.acronyms().normalize()
 //'F.B.I' -> 'FBI'
 ```
 
-## Extending
+## [Extending](./Lexicon)
 There's not one interpretation of a human language, not by a long shot.
 
 For this reason, compromise supports customization and wrangling.
