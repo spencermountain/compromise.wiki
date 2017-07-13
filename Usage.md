@@ -19,9 +19,9 @@ The text you enter is immediately:
 * [internally normalized](./Normalization),
 * [part-of-speech tagged](./Part-of-Speech-Tagging)
 
-This all happens pretty quickly. You can parse a sentence [in a millisecond or two](./Speed), or a large novel in a few seconds.
+This all happens pretty quickly. You can parse a sentence [in a millisecond or two](./Speed), or a novel in a few seconds.
 
-get your text back out anytime with:
+get your text back, with:
 ```js
 doc.out('text')
 // 'Now this is a story all about how..'
@@ -55,7 +55,7 @@ parsed.nouns().out('freq')
 //{text:'life', count:1}]
 ```
 
-Once you've got these parts of your text, you can easily change them:
+Once you've got selected parts of your text, you can make changes:
 ```js
 var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
 weezer.people().toUpperCase()
@@ -65,7 +65,7 @@ weezer.out('text')
 //or inline,
 weezer.people().dehyphenate().all().out()
 //"Uh-oh and you're MARY TYLER MOORE"
-​```
+```
 
 ## [.match()](./Match-Syntax)
 **.match()** is cool. it lets you find, and then operate-on, any part of the document, pretty easily. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
