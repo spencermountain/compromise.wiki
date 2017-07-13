@@ -1,4 +1,4 @@
-compromise was built to handle and understand english text in a simple way.
+compromise was made to handle and understand english text in a simple way.
 
 It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia.org/wiki/Rule-based_system), meaning it is small and fast-enough to be run easily in a website, and called on keypress.
 
@@ -21,13 +21,13 @@ The text you enter is immediately:
 
 This all happens pretty quickly. You can parse a sentence [in a millisecond or two](./Speed), or a novel in a few seconds.
 
-get your text back, with:
+get your text back:
 ```js
 doc.out('text')
 // 'Now this is a story all about how..'
 ```
 
-or grab some meta-data,
+or plunder some meta-data,
 ```js
 var arr=parsed.out('tags')
 console.log(arr)
@@ -42,7 +42,7 @@ parsed.debug()
 //   'story'         - Singular, Noun
 ```
 
-These [.out()](./Output) methods are handy also, when you grab **a subset** of the text...
+use these [.out()](./Output) methods also, when you grab various parts of the text...
 ```js
 parsed.verbs().out('array')
 // ['is']
@@ -55,7 +55,7 @@ parsed.nouns().out('freq')
 //{text:'life', count:1}]
 ```
 
-Once you've got selected parts of your text, you can make changes:
+Once you've got these parts of your text, you can apply whatever changes you want:
 ```js
 var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
 weezer.people().toUpperCase()
@@ -68,7 +68,7 @@ weezer.people().dehyphenate().all().out()
 ```
 
 ## [.match()](./Match-Syntax)
-**.match()** is cool. it lets you find, and then operate-on, any part of the document, pretty easily. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
+yeah, **.match()** is cool. It lets you find, and play-with, any part of the document. **'Zooming-in'** to matching parts of the text is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
 
 All parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
 
@@ -77,9 +77,7 @@ This involves a custom (but easy) syntax for looking-up terms, based on regular-
 let r = nlp('in West-Philidelphia, born and raised..')
 r.match('(east|west) #Place').out('normal')
 //'west philidelphia'
-```
-in some ways, this resembles a regular-expression, but with grammatical meta-data to reference:
-```js
+
 let m = nlp('meaningful october baseball!!')
 //these return the same thing:
 m.match('october baseball')     //normalized-term lookup
@@ -91,18 +89,17 @@ m.match('#Noun+')               //consecutive matches
 ```
 you find more details about the syntax [here](./Match-Syntax)
 
-the match-syntax can also be used as a result-filter, with `.has()`
+the match-syntax can also be used to filter-down selections, with **.has()**
 ```js
 let all = nlp( headlines )
-headlines.length //43,000
+all.length //43,000
 ​
-let listicles= all.has('#Value #Adjective #Plural')
-listicles.found //true
-listicles.random(2).out('array')
+let justListicles= all.has('#Value #Adjective #Plural')
+justListicles.random(2).out('array')
 // ["5 inspiring dogs, who just can't take it anymore!",
 //  "You'll love these seven incredible tips!" ]
 ```
-.match() works well with the **.replace()** and **.remove()** methods:
+it works well with the **.replace()** and **.remove()** methods:
 ```js
 let polite = nlp( politeText )
 //make the text meaner
@@ -111,7 +108,7 @@ polite.match('#Adjective').append('as hell')
 polite.match('in my #Adjective? opinion').remove()
 ```
 
-it also works well with the **.tag()** method:
+and the **.tag()** method:
 ```js
 doc.match('captain of the .{2,5} team').tag('#Person')
 ​
@@ -122,9 +119,9 @@ doc.match('yes plz').tag('#FooBar')//use a custom tag
 tag() will accept anything,
 but the [built-in tags](./Tagset) will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
 
-### [helper-methods](./Subsets)
-you can always match any pattern you want with the match() syntax, but
-compromise comes built-in with some pre-tweaked selectors, for the most common things people want:
+### [Selection methods](./Subsets)
+you can match any pattern you want with match(), but
+compromise comes built-in with some pre-tweaked selectors, for the most common tasks:
 ```js
 var nlp = require('compromise')
 var doc = nlp( myManuscript )
@@ -145,7 +142,7 @@ doc.questions()     //'how the?'
 ```
 you can see all of them in the [api documentation](http://compromise.cool/docs)
 
-These subsets also provide more methods, for their niche behaviors:
+These subsets also provide more methods, for their clever, niche behaviors:
 ```js
 //nouns can do this:
 doc.nouns().toPlural()   //'dinosaurs'
@@ -163,7 +160,7 @@ doc.values().toTextValue() //'five'
 // ✖️nope✖️:
 doc.nouns().toPastTense() //✖️ 'dinosaured?'
 ```
-They also let methods overload, so that:
+or overload methods, so that:
 ```js
 doc.people().normalize()
 //'Mister J Simpson' -> 'Mr. J. Simpson'
@@ -176,9 +173,9 @@ doc.acronyms().normalize()
 ```
 
 ## Extending
-There's never one interpretation in a human language, not by a long shot.
+There's never one interpretation of a human language, not by a long shot.
 
-For this reason, compromise supports a ton of customization and wrangling.
+For this reason, compromise supports a ton of customization and wrangling-down.
 
 The simplest way is to pass-in words that you know about in advance:
 ```js
@@ -189,7 +186,7 @@ var r = nlp('blend 2tbsp of dorritos', lexicon)
 r.nouns().out()
 //'dorritos'
 ```
-You can make-up your own tags, too
+You can tag words with whatever custom info you want:
 ```js
 var lexicon = {
   'dorritos':'Chip'
@@ -198,7 +195,7 @@ var r = nlp('blend 2 tbsp of dorritos', lexicon)
 r.match('#Value #Unit of #Chip').out()
 //'2 tbsp of dorritos'
 ```
-or, you can always change the tags afterwards, 'in post':
+or, you can always set the tags afterwards, 'in post':
 ```js
 var s = nlp('time flies like an arrow')
 s.match('like (a|an) #Noun').tag('#Infinitive . #Noun')
@@ -206,6 +203,7 @@ s.match('like (a|an) #Noun').tag('#Infinitive . #Noun')
 Note that compromise is somewhat-clever about avoiding contradiction:
 ```js
 var a = nlp('april')
+//(Noun, Date, Month)
 a.tag('FemaleName')
 //(Noun, Singular, Person, FemaleName)
 ​
@@ -213,27 +211,38 @@ a.tag('FemaleName')
 a.tag('Foo')
 //(Noun, Singular, Person, FemaleName, Foo)
 ​
-//Month cannot be a Person
+//a Month cannot be a Person
 a.tag('Month')
 //(Noun, Singular, Date, Month, Foo)
 ```
 
 ## Normalization:
-compromise has three levels of text normalisation:
-#### Text
+internally, there's three levels of text normalisation:
+* ***Text***
 Ensures sane whitespace:
-* `nlp.person('Dr. John H. Smith').text()` -> 'Dr. John H. Smith'
-* `nlp.text('He ate the eggs.').text()` -> 'He ate the eggs.'
-
-#### Normal
+```js
+nlp.person('Dr. John H. Smith').out('text')
+// 'Dr. John H. Smith'
+nlp.text('He ate the eggs.').out('text')
+// 'He ate the eggs.'
+```
+* ***Normal***
 Removes punctuation, capitalisation, hyphens. Still valid & readable:
-* `nlp.person('Dr. John H. Smith').normal()` -> 'dr john h smith'
-* `nlp.text('He ate the eggs.').normal()` -> 'he ate the eggs'
+```js
+nlp.person('Dr. John H. Smith').out('normal')
+//'dr john h smith'
+nlp.text('He ate the eggs.').out('normal')
+//'he ate the eggs'
+```
 
-#### Root
+* ***Root***
 Like lemmatisation, it inflects/conjugates/truncates and gorks the sentence into being more robot-understandable:
-* `nlp.person('Dr. John H. Smith').root()` -> 'john smith'
-* `nlp.text('He ate the eggs.').root()` -> 'he eat the egg'
+```js
+nlp.person('Dr. John H. Smith').out('root')
+// 'john smith'
+nlp.text('He ate the eggs.').out('root')
+// 'he eat the egg'
+```
 
 ## Mutation & .clone()
 when editing a subset of the text, it is sometimes unclear which changes *_go-through_* to the original, and which ones don't.
@@ -264,9 +273,6 @@ r.match('#Adjectives').append('really')
 r.out('text')
 //'he is really nice'
 ```
-
-***
-
 calling `.clone()` removes all references to the parent object, so that no changes will pass-through:
 ```js
 var r = nlp('he is nice')
