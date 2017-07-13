@@ -9,7 +9,7 @@ It's built with the trade-offs of standard [rule-based NLP](https://en.wikipedia
 
 ### General Usage:
 ```js
-var nlp = require('compromise')
+var nlp = require('compromise') // (or window.nlp)
 var doc = nlp('Now this is a story all about how..')
 ```
 The text you enter is immediately:
@@ -76,11 +76,18 @@ clone.out('text') //'I do not care...'
 main.out('text')  //'I don't care...'
 ```
 
-### .match()
-compromise lets you find, and then operate-on, any part of the document, as easily as possible. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for loops` or (much) linguistic jargon.
+### [.match()](./Match-Syntax)
+**.match()** is cool. it lets you find, and then operate-on, any part of the document, pretty easily. **'Zooming-in'** to a part of a text that you want is a fun thing to do, and shouldn't require any `for-loops` or (much) linguistic jargon.
 
-Any parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
+All parts of a document, even if it's just one word, share the same API as the whole document - so you can chain your complex stuff together, and act on it in a clean way.
+
 This involves a custom (but easy) syntax for looking-up terms, based on regular-expressions:
+```js
+let r = nlp('in West-Philidelphia, born and raised..')
+r.match('(east|west) #Place').out('normal')
+//'west philidelphia'
+```
+in some ways, this resembles a regular-expression, but with grammatical meta-data to reference:
 ```js
 let m = nlp('meaningful october baseball!!')
 //these return the same thing:
@@ -93,7 +100,7 @@ m.match('#Noun+')               //consecutive matches
 ```
 you find more details about the syntax [here](./Match-Syntax)
 
-.match() statements can also be used like a filter with .has()
+the match-syntax can also be used as a result-filter, with `.has()`
 ```js
 let all = nlp( headlines )
 headlines.length //43,000
@@ -104,7 +111,7 @@ listicles.random(2).out('array')
 // ["5 inspiring dogs, who just can't take it anymore!",
 //  "You'll love these seven incredible tips!" ]
 ```
-**.match()** works well with the **.replace()** and **.remove()** methods:
+.match() works well with the **.replace()** and **.remove()** methods:
 ```js
 let polite = nlp( politeText )
 //make the text meaner
@@ -113,7 +120,7 @@ polite.match('#Adjective').append('as hell')
 polite.match('in my #Adjective? opinion').remove()
 ```
 
-it also works nicely with the **.tag()** method:
+it also works well with the **.tag()** method:
 ```js
 doc.match('captain of the .{2,5} team').tag('#Person')
 ​
@@ -122,12 +129,11 @@ doc.match('who is on #Ordinal').firstTerm().tag('#Person')
 doc.match('yes plz').tag('#FooBar')//use a custom tag
 ```
 tag() will accept anything,
-but the built-in tags will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
+but the [built-in tags](./Tagset) will perform additional logical operations, like ensuring a Noun is never a Verb, and so on.
 
-### Grabbing parts of a text
-you can match any pattern you want with the [.match() syntax](./Match-Syntax),
-but for the most-common things,
-it comes built-in with some pre-tweaked selectors:
+### helper-methods
+you can match any pattern you want with the [match() syntax,
+it comes built-in with some pre-tweaked selectors, for the most common operations:
 ```js
 var nlp = require('compromise')
 var doc = nlp( myManuscript )
@@ -163,10 +169,10 @@ doc.values().toCardinal()  //'5'
 doc.values().toOrdinal()   //'5th'
 doc.values().toTextValue() //'five'
 ​
-✖️nope✖️:
+// ✖️nope✖️:
 doc.nouns().toPastTense() //✖️ 'dinosaured?'
 ```
-These subsets help clear-up the api. They also let methods overload, so:
+They also let methods overload, so that:
 ```js
 doc.people().normalize()
 //'Mister J Simpson' -> 'Mr. J. Simpson'
@@ -177,21 +183,12 @@ doc.values().normalize()
 doc.acronyms().normalize()
 //'F.B.I' -> 'FBI'
 ```
-There will ofcourse never be a perfect subset for every use. To dig into a more specifc part, try a .match():
-```js
-let r = nlp('in West-Philidelphia, born and raised..')
-r.match('(east|west) #Place').out('normal')
-//'west philidelphia'
-```
-in some ways, this resembles a regular-expression, but with grammatical information available 🎈
-
-
-
 
 ### Extending
 There will never be a perfect interpretation for every use of a language. Not by a long shot.
 
 For this reason, compromise supports all-sorts of customization and wrangling.
+
 The simplest way is to pass-in words that you know about in advance:
 ```js
 var lexicon = {
@@ -202,7 +199,6 @@ r.nouns().out()
 //'dorritos'
 ```
 You can make-up your own tags, too
-
 ```js
 var lexicon = {
   'dorritos':'Chip'
@@ -233,7 +229,7 @@ a.tag('Month')
 
 ### More Examples
 ```js
-var nlp = require('compromise'); // or nlp = window.nlp
+var nlp = require('compromise');
 
 nlp('speak').verbs().conjugate();
 // [{ past: 'spoke',
