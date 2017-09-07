@@ -1,13 +1,10 @@
-# You're great! :raised_hands: 
-no really, you're great.
-
-Welcome to `compromise`. We welcome all contributions, and help. 
-
-If you're looking for a fun open-source project to help-out with:
-* [hunt around for some bugs](http://compromise.cool/demos) (there's lots!) 
-* new devs should [write a buncha tests :heart:](./Contributing) 
-* library-users can **fix the docs**, [share your work](./Downstream_Projects), or 
-* javascripters can [pickup a Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
+<div align="center">
+  <h4>:sunglasses::sunglasses::sunglasses::sunglasses:</h4>
+  <h4>
+    Welcome to <b>compromise</b>
+  </h4>
+  We welcome all contributions, help, and ideas.
+</div>
 
 ## Asking for help:
 Please help us [:face_with_head_bandage: avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
@@ -22,6 +19,13 @@ before requiring help:
 If you're looking for advice or help using the library, [join our slack group](http://slack.compromise.cool) instead of making an issue.
 
 Thanks!
+
+## Contributing
+If you're looking for a fun open-source project to help-out with:
+* [hunt around for some bugs](http://compromise.cool/demos) (there's lots!) 
+* new devs can [write a buncha tests :heart:](./Contributing) 
+* library-users can **fix the docs**, [share your work](./Downstream_Projects), or 
+* javascripters can [pickup a Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
 
 ## Creating an issue
 If you've found a bug, please check if you're running [the latest version](npmjs.com/package/compromise):
