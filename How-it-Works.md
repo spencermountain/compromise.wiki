@@ -1,10 +1,11 @@
-<h5>yeah i know,</h5>
+<h4>Yeah I know..</h4>
 <ul>
-there's a lot of reasons why this shouldn't work.
+  there's a lot of reasons why this shouldn't work.
 </ul>
-<b>compromise</b> is a rule-based, '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' natural-language processing library, that prefers the smallest, least-fancy solutions.
+<b>compromise</b> is a <i>rule-based, '<a href="https://en.wikipedia.org/wiki/Brill_tagger">brill-inspired</a>'</i> natural-language processing library, that prefers the <i>smallest, least-fancy solutions</i> to getting a text into a manageable form.
+<p></p>
 
-It is not the most accurate, or clever nlp library, but has found [its niche](https://github.com/nlp-compromise/compromise/wiki/Justification) with easy, small, and client-side use.
+It is not the most accurate, or clever nlp library, but found [its niche](https://github.com/nlp-compromise/compromise/wiki/Justification) as an easy, small library that can <a href="https://github.com/nlp-compromise/compromise/wiki/QuickStart">run everywhere</a>.
 
 We're proud of making the codebase as approachable as we can. There is seldom any fancy computer-science, or weird linguistic acronyms to learn before getting a handle on how things work. (no offence, lisp! 😝)
 
