@@ -1,5 +1,12 @@
-<kbd>compromise</kbd> is a *[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)* nlp library, that usually chooses the smallest, least-fancy solutions.
-We're proud of making the codebase as approachable as we can. There is seldom any fancy computer-science, or weird linguistic acronyms to learn before getting a handle on how things work. (no offence, lisp!)
+<h5>yeah i know,</h5>
+<ul>
+there's a lot of reasons why this shouldn't work.
+</ul>
+<b>compromise</b> is a rule-based, '[brill-inspired](https://en.wikipedia.org/wiki/Brill_tagger)' natural-language processing library, that prefers the smallest, least-fancy solutions.
+
+It is not the most accurate, or clever nlp library, but has found [its niche](https://github.com/nlp-compromise/compromise/wiki/Justification) with easy, small, and client-side use.
+
+We're proud of making the codebase as approachable as we can. There is seldom any fancy computer-science, or weird linguistic acronyms to learn before getting a handle on how things work. (no offence, lisp! 😝)
 
 it was built by [finding common patterns](https://github.com/nlp-compromise/thumb) in random linguistic data (that we could find on the internet) then listing-out the exceptions, and iterating on community-bugs.
 
@@ -10,7 +17,6 @@ it was built by [finding common patterns](https://github.com/nlp-compromise/thum
   </b>
   <p></p>
 </div>
-
 
 It's written in *ES6 javascript*, and compiled to ES5 with **Babel**. It is squashed into one-file with **browserify**. :heart: 
 <div align="center">
