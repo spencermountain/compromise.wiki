@@ -6,7 +6,7 @@
   We welcome all contributions, help, and ideas.
 </div>
 
-## Asking for help:
+## Questions:
 Please help us [:face_with_head_bandage: avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
 before requiring help:
 
@@ -24,7 +24,7 @@ Thanks!
 If you're looking for a fun open-source project to help-out with:
 * [hunt around for some bugs](http://compromise.cool/demos) (there's lots!) 
 * new devs can [write a buncha tests :heart:](./Contributing) 
-* library-users can **fix the docs**, [share your work](./Downstream_Projects), or 
+* library-users can **fix the docs**, [share your work](./Downstream_Projects) 
 * javascripters can [pickup a Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
 
 ## Creating an issue
@@ -37,3 +37,4 @@ console.log(nlp.version)
 When you're creating an issue, please try to isolate the issue to the smallest case you can.
 
 it's also pretty cool to make a [runkit](https://runkit.com/new) or [jsfiddle](https://jsfiddle.net/spencermountain/t9pjLy3m/) or [plunker](http://plnkr.co/edit/YxWKnqqqX8G4ICkA8ELX?p=preview) for the issue
+Thanks
