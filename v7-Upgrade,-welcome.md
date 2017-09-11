@@ -24,7 +24,7 @@ nlp(myText).mySubset().subsetFn().out(myOutput)
 ```
 ## major takeaways:
 * it's now simply called `compromise` (Thanks [Joshua!](https://github.com/jnewman))
-* all methods no work with terms, instead of a one-off term. - **no more looping!**
+* all methods now work with terms, instead of a one-off term. - **no more looping!**
 * includes a clever [regex-like matching scheme](https://github.com/nlp-compromise/compromise/wiki/Match-syntax) for grammatical patterns
 * easy-access to common text treatments (contractions, punctuation, etc)
 * one universal input, consistently tagged + parsed
