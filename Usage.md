@@ -103,13 +103,13 @@ justListicles.random(2).out('array')
 // ["5 inspiring dogs, who just can't take it anymore!",
 //  "You'll love these seven incredible tips!" ]
 ```
-it works well with the **.replace()** and **.remove()** methods:
+it works well with the **.replace()** and **.delete()** methods:
 ```js
 var polite = nlp( politeText )
 //make the text meaner
 polite.replace('you perhaps? (can|may|could)', 'you better')
 polite.match('#Adjective').append('as hell')
-polite.match('in my #Adjective? opinion').remove()
+polite.match('in my #Adjective? opinion').delete()
 ```
 
 and the **.tag()** method:
