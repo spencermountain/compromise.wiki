@@ -70,8 +70,9 @@ let matches = nlp('John eats glue').match('john (eats|sniffs|wears) .').out('tex
 ### Capture-groups
 `$1` matches the current word
 ```javascript
-let matches = nlp('John eats the glue').replace('the [Noun]', 'the cyber-$1').out('text')
-//"John eats the cyber-glue"
+let m = nlp('Ralf eats glue').replace('[#FirstName]', 'Dr. $1')
+m.out('text')
+//"Dr. Ralf eats glue"
 ```
 
 ### Location flags
