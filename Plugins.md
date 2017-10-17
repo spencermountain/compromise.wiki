@@ -1,4 +1,4 @@
-using [compromise-plugins](https://github.com/nlp-compromise/compromise-plugin), you can augment and change a lot of the behaviours of nlp-compromise to suit your uses and context.
+using [compromise-plugin](https://github.com/nlp-compromise/compromise-plugin), you can augment and change a lot of the behaviours of nlp-compromise to suit your uses and context.
 ```js
   let plugin = {
     words: {
