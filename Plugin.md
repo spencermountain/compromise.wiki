@@ -14,13 +14,18 @@ using [compromise-plugins](https://github.com/nlp-compromise/compromise-plugin),
         isA: 'Noun'
       }
     },
+    patterns: {
+      "the $TitleCase (era|epoch)": "TimePeriod",
+      "#Noun rex": "Dinosaur",
+    },
     rules: {
       '$paleo[a-z]{4}':'Noun',
+      '.oraptor$':'Dinosaur'
       'uuu': 'Exaggeration'
     },
-    postProcess: function(doc){
-      doc.match('#Preposition the . era').slice(2,4).tag('#TimePeriod')
-      return doc
+    plurals:{
+      brontosaurus: 'brontosauri',
+      stegosaurus: 'stegosauruses'
     }
   };
 nlp.plugin(plugin);
@@ -33,10 +38,13 @@ doc.match('#Animal').out('normal')// 'trex'
 
 Not only can compromise behaviours be changed, but importantly, the plugin can be compressed using compromise's internal packing/unpacking tools.
 ```bash
-var compromisePlugin = require('compromise-plugin');
+var nlpPlugin = require('compromise-plugin');
 var dinoPlugin= require('./dinoPlugin') // all big!
-var str= pack(dinoPlugin) //crazy-small!
+
+var str= nlpPlugin.pack(dinoPlugin) //crazy-small now!
 fs.writeFile('./myPlugin.json', str)
 ```
 
 compromise plugins are an extension of the [custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon) scheme since v5. It is a new spec (as of 2017), and subject to some responsible changes.
+
+for more details, see [the compromise-plugin library](https://github.com/nlp-compromise/compromise-plugin)
