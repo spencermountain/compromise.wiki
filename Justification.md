@@ -8,6 +8,8 @@ If the 80-20 rule applies for most things, the ''94-6 rule'' applies when workin
 
 >The **top 100 words** account for 50% of used language.
 
+>The **top 1,000 words** account for 80% of used language.[^](http://davies-linguistics.byu.edu/ling485/for_class/hispling_final.htm)
+
 >The **top 50,000 words** account for 95% of used language.
 
 On the [Penn treebank](http://www.cis.upenn.edu/~treebank/), for example, this is possible:
