@@ -312,8 +312,8 @@ nlp('I fed the dog').replace('the #Noun', 'the cat').out('text')
 nlp('Tony Hawk did a kickflip').people().data();
 // [{ text: 'Tony Hawk' ..}]
 
-nlp('vacuum').nouns().article();
-// 'a'
+nlp('vacuum').nouns().articles();
+// [{text:'vacuum', article:'a'}]
 
 nlp('Tony Hawk').people().pronoun();
 // ['he']
