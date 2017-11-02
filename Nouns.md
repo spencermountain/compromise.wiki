@@ -42,7 +42,7 @@ doc.nouns().toPlural()
 doc.out('text')
 // 'dinosaurs'
 
-doc.nouns().toSingle()
+doc.nouns().toSingular()
 doc.out('text')
 // 'dinosaur'
 ```
