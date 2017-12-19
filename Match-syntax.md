@@ -67,6 +67,13 @@ let matches = nlp('John eats glue').match('john (eats|sniffs|wears) .').out('tex
 //"John eats glue"
 ```
 
+### Actual RegEx /../
+you can run a [javascript regular-expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions) on every word in your document, if you wish, using the `/myregex/` syntax.
+```js
+nlp('it is raining and had rained').match('#Verb /rain[ing|ed]/').out('array')
+```
+note that this will not match multiple-word patterns, and will be slower than other lookups, like `(#Verb raining|#Verb rained)`, for example.
+
 ### Capture-groups
 you can find a match and return only a subset of the match, using `[]` brackets around any group. Using this pattern you can effectively to 'look-arounds', to add conditions to a match statement.
 ```javascript
