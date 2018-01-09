@@ -10,7 +10,7 @@
 Please help us [:face_with_head_bandage: avoid open-source-burnout](https://nolanlawson.com/2017/03/05/what-it-feels-like-to-be-an-open-source-maintainer/),
 before requiring help:
 
- 1. is your answer in the [official docs](http://compromise.cool/#api)?
+ 1. is your answer in the [official docs](http://compromise.cool/#docs)?
  2. is your answer in the [wiki](https://github.com/nlp-compromise/compromise/wiki)?
  3. is your answer on [stackOverflow](https://stackoverflow.com/questions/tagged/nlp-compromise)?
  4. has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
