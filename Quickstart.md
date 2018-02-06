@@ -50,9 +50,43 @@ Native javascript libraries can be pulled into `.cjs` files, see it in action [h
 #### TypeScript/Angular:
 compromise offers basic support for [external typings](https://github.com/nlp-compromise/compromise/blob/master/compromise.d.ts) but could use [some help](https://github.com/nlp-compromise/compromise/issues/162).
 
-#### Google cloud functions:
+#### Lambda/Google cloud functions:
 deploying a javascript library like this as a google cloud function couldn't be easier:
 ![google cloud](https://cloud.githubusercontent.com/assets/399657/24621519/ba6c5a68-186f-11e7-84dd-02d73d13c508.png) ![google cloud2](https://cloud.githubusercontent.com/assets/399657/24621597/07713e3c-1870-11e7-92c3-0e131a094189.png)
 
-#### google big-query:
+#### google BigQuery:
 ![in bigQuery](https://pbs.twimg.com/media/Con001NVYAET6yo.png)
+
+Updated version, with Standard SQL in BigQuery now:
+```sql
+CREATE TEMP FUNCTION myFunc(text STRING)
+  RETURNS ARRAY<STRING>
+  LANGUAGE js AS
+"""
+  try {
+    //text = unescape(text.replace(/<(?:.)*?>/gm, ' ').replace('&#x27;', "'").replace('&quot;', '"'));
+
+    var arr = nlp(text).people().data();
+    arr = arr.filter(function(w) {return w.firstName && w.lastName})
+    if(0==arr.length) {return;}
+    return Array.from(new Set(arr.map(function(w) {return w.normal})));
+    
+  } catch (e) { return e.message }
+"""
+
+OPTIONS (
+  library="gs://fh-bigquery/compromise.11.2.1.min.js"
+);
+
+SELECT COUNT(*) c, name, ANY_VALUE(body)
+FROM (
+
+  SELECT myFunc(body) names, body
+  FROM `fh-bigquery.reddit_comments.2017_05`  
+  WHERE LENGTH(body)>50
+  AND subreddit='politics'
+  AND score>40
+), UNNEST(names) name
+GROUP BY name
+ORDER BY c DESC
+```
