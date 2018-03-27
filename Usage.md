@@ -61,11 +61,11 @@ var weezer = nlp("Oh-oh and you're Mary-Tyler Moore")
 
 weezer.people().toUpperCase()
 weezer.out('text')
-// "Uh-oh and you're MARY-TYLER MOORE"
+// "Oh-oh and you're MARY-TYLER MOORE"
 
 //or inline,
 weezer.people().dehyphenate().all().out()
-// "Uh-oh and you're MARY TYLER MOORE"
+// "Oh-oh and you're MARY TYLER MOORE"
 ```
 
 ## [.match()](./Match-Syntax)
