@@ -142,7 +142,7 @@ doc.lists()         // 'truly, madly, deeply'
 doc.clauses()       // 'i would', 'but you're on my foot'
 doc.questions()     // 'how the?'
 ```
-you can see all of them in the [api documentation](http://compromise.cool/docs)
+you can see all of them in the [api documentation](https://nlp-compromise.github.io/#docs)
 
 These subsets provide additional methods, for their clever, niche behaviors:
 ```js
