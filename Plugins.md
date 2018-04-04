@@ -18,7 +18,7 @@ using [compromise-plugin](https://github.com/nlp-compromise/compromise-plugin), 
       "the $TitleCase (era|epoch)": "TimePeriod",
       "#Noun rex": "Dinosaur",
     },
-    rules: {
+    regex: {
       '$paleo[a-z]{4}':'Noun',
       '.oraptor$':'Dinosaur'
       'uuu': 'Exaggeration'
