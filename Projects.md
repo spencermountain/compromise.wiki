@@ -4,6 +4,7 @@ we love to see compromise used in clever ways, please [share](mailto:spencermoun
 * [Topix](https://topix.io/) - Full text analysis and exploration on the client-side
 * [Eventn](https://eventn.com) - interpretation and manipulation [of sms messages](https://eventn.com/recipes/text-parsing-with-nlp-compromise) as-a-service
 * [Listify](https://leanstooneside.tumblr.com/) - tumbler blog of lists
+* [newTheory](https://newtheory.io) - client-side video transcription
 
 ### 💻 Text interface
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
