@@ -81,7 +81,7 @@ Sometimes one rule will overwrite another. It runs a few times, until settled. I
 you can view the high-level source [here](https://github.com/nlp-compromise/nlp_compromise/blob/master/src/tagger/index.js).
 
 Each time a `Term` is tagged, compromise juggles things around, to make sure our understanding remains consistent. When something is tagged as a `#Person`, it will also add the tags `#Singular`, and `#Noun`.
-If the term was formerly understood as a `#Verb`, it will remove any tags that aren't consistent with `#Person`. You can see our rules about our tags in [./src/tagset](https://github.com/nlp-compromise/compromise/tree/master/src/tagset).
+If the term was formerly understood as a `#Verb`, it will remove any tags that aren't consistent with `#Person`. You can see our rules about our tags in [./src/tags/tags](https://github.com/spencermountain/compromise/tree/master/src/tags/tags).
 
 ## 5) Matching and Subsets
 the resulting format, named `Text` is then ready to be queried and messed with. The [Matching](./Match-syntax) is a way to query for any particular part of the document, according to any patterns. A `.match()` will return just another `Text` object, pivoted according to the match (as discussed). 
