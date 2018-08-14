@@ -14,7 +14,7 @@ nlp("John's family").terms(0).data() /* =>
 }] */
 ```
 
-The [brill-based](https://en.wikipedia.org/wiki/Brill_tagger) pos-tagger used in nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the tagset [here](https://github.com/nlp-compromise/compromise/blob/master/src/tags/tree.js)
+The [brill-based](https://en.wikipedia.org/wiki/Brill_tagger) pos-tagger used in nlp_compromise does not use a standard tagset, and avoids three-letter naming-schemes in its API. It maps pretty-closely to [the Penn Tagset](https://www.ling.upenn.edu/courses/Fall_2003/ling001/penn_treebank_pos.html), and you can find an up-to-date version of the tagset [here](https://github.com/spencermountain/compromise/tree/master/src/tags/tags)
 
 
 ## Tagging Issues:
