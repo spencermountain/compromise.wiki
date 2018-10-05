@@ -11,7 +11,7 @@
   <td>
     <div align="center">🤓</div>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="https://nlp-compromise.github.io/#docs">API Docs</a>
+    <a href="https://beta.observablehq.com/@spencermountain/compromise-api">API Docs</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   </td>
 
