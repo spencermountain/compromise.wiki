@@ -225,7 +225,7 @@ internally, there's three levels of text normalisation:
 nlp.person('Dr. John H. Smith').out('text')
 // 'Dr. John H. Smith'
 
-nlp.text('He ate the eggs.').out('text')
+nlp('He ate the eggs.').out('text')
 // 'He ate the eggs.'
 ```
 * ***Normal*** - Trims whitespace, removes (some) punctuation, handles capitalisation, hyphens. Supposed to stay valid & human-readable:
@@ -233,7 +233,7 @@ nlp.text('He ate the eggs.').out('text')
 nlp.person('Dr. John H. Smith').out('normal')
 //'dr john h smith'
 
-nlp.text('He ate the eggs.').out('normal')
+nlp('He ate the eggs.').out('normal')
 //'he ate the eggs'
 ```
 
@@ -242,7 +242,7 @@ nlp.text('He ate the eggs.').out('normal')
 nlp.person('Dr. John H. Smith').out('root')
 // 'john smith'
 
-nlp.text('He ate the eggs.').out('root')
+nlp('He ate the eggs.').out('root')
 // 'he eat the egg'
 ```
 
