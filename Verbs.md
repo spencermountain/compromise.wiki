@@ -24,7 +24,7 @@ Particle
 ## Verb Conjugation
 compromise has a rule-based method guess the current form of a verb, and also transform it into *all* other forms of english verb. Yeah.
 ```javascript
-nlp.verb("speak").conjugate();
+nlp("speak").verbs().conjugate()[0];
 // { past: 'spoke',
 //   infinitive: 'speak',
 //   gerund: 'speaking',
@@ -37,12 +37,12 @@ nlp.verb("speak").conjugate();
 // }
 
 //similarly,
-nlp.verb("spoken").conjugate();
+nlp("spoken").verbs().conjugate()[0];
 // { past: 'spoke',
 //    ...
 
 //and also:
-nlp.verb("speaking").conjugation();
+nlp("speaking").verbs().conjugation();
 // "gerund"
 ```
 
