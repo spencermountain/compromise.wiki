@@ -44,7 +44,7 @@ compromise exports itself on `self`, under conditions that support use in native
 [see issue](https://github.com/nlp-compromise/compromise/pull/307).
 Compromise is also used via [WebViewJavascriptBridge](https://github.com/marcuswestin/WebViewJavascriptBridge) in iOS.
 
-#### ClosureScript:
+#### ClojureScript:
 Native javascript libraries can be pulled into `.cjs` files, see it in action [here](https://github.com/turbopape/milestones)
 
 #### TypeScript/Angular:
