@@ -31,4 +31,4 @@ these include:
 ```
 you can find the source for many of these selections [here](https://github.com/nlp-compromise/compromise/blob/master/src/result/subsets.js)
 
-checkout the [full API docs](http://compromise.cool/docs) for more information
+checkout the [full API docs](https://observablehq.com/@spencermountain/compromise-api) for more information
