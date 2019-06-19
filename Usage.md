@@ -93,12 +93,12 @@ m.match('#Noun+')               //consecutive matches
 ```
 you find more details about the syntax [here](./Match-Syntax)
 
-the match-syntax can also be used to filter-down selections, with **.has()**
+the match-syntax can also be used to filter-down selections, with **.if()**
 ```js
 var all = nlp( headlines )
 all.length //43,000
 ​
-var justListicles= all.has('#Value #Adjective #Plural')
+var justListicles= all.if('#Value #Adjective #Plural')
 justListicles.random(2).out('array')
 // ["5 inspiring dogs, who just can't take it anymore!",
 //  "You'll love these seven incredible tips!" ]
