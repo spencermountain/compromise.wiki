@@ -4,7 +4,7 @@
   <td>
     <div align="center">🎉</div>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="http://slack.compromise.cool/">Slack</a>
+    <a href="https://gitter.im/nlpcompromise/community">Chat</a>
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   </td>
 
