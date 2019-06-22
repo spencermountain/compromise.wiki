@@ -16,7 +16,7 @@ before requiring help:
  4. has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
  5. can it be fixed [using a custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon)?
 
-If you're looking for advice or help using the library, [join our slack group](http://slack.compromise.cool) instead of making an issue.
+If you're looking for advice or help using the library, [join our community chat](https://gitter.im/nlpcompromise/community) instead of making an issue.
 
 Thanks!
 
