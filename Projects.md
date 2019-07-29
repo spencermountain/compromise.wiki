@@ -15,6 +15,7 @@ we love to see compromise used in clever ways, please [share](mailto:spencermoun
 * [Milestones](http://turbopape.github.io/milestones/)- task-planning & scheduling through natural language
 * [Toki](https://github.com/kevinsuh/toki) - time-management slack bot
 * [Begin.com](http://begin.com) - task management bot
+* [Siri shortcut](https://routinehub.co/shortcut/3260) - by Michael Byrns
 
 ## 👫 Conversation
 * [Ava.ai](https://github.com/ava-ia/core) - virtual assistant
