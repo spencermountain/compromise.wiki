@@ -6,6 +6,7 @@ we love to see compromise used in clever ways, please [share](mailto:spencermoun
 * [Listify](https://leanstooneside.tumblr.com/) - tumbler blog of lists
 * [newTheory](https://newtheory.io) - client-side video transcription
 * [datafox](https://www.datafox.com/) - web crawler
+* [FactoidL](https://github.com/AlexanderKidd/FactoidL) - fact-checking browser extension
 
 ### 💻 Text interface
 * [Min browser](https://minbrowser.github.io/min/) - a minimalist web-browser
