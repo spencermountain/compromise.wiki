@@ -55,6 +55,7 @@ There are many subtle changes, and this document is intended as a upgrade guide.
 - **.reduce()** - not sure if this ever even worked?
 - **.normal()** - use `.text('normal')`
 - **nouns().articles()** - use `nouns().json()`
+- **nlp.clone()** - removed, now that **nlp.extend()** is more-direct.
 
 #### Removed tags:
 
