@@ -11,10 +11,9 @@ Please help us [:face_with_head_bandage: avoid open-source-burnout](https://nola
 before requiring help:
 
  1. is your answer in the [official docs](https://nlp-compromise.github.io/#docs)?
- 2. is your answer in the [wiki](https://github.com/nlp-compromise/compromise/wiki)?
+ 2. has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
  3. is your answer on [stackOverflow](https://stackoverflow.com/questions/tagged/nlp-compromise)?
- 4. has your question [already been asked](https://github.com/nlp-compromise/compromise/issues?q=)?
- 5. can it be fixed [using a custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon)?
+ 4. can it be fixed [using a custom lexicon](https://github.com/nlp-compromise/compromise/wiki/Lexicon)?
 
 If you're looking for advice or help using the library, [join our community chat](https://gitter.im/nlpcompromise/community) instead of making an issue.
 
