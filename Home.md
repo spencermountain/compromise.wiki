@@ -25,7 +25,7 @@ If you're looking for a fun open-source project to help-out with:
 * [hunt around for some bugs](http://compromise.cool/demos) (there's lots!) 
 * new devs can [write a buncha tests :heart:](./Contributing) 
 * library-users can **fix the docs**, [share your work](./Downstream_Projects) 
-* javascripters can [pickup a Todo](./Todo) or an [open issue](https://github.com/nlp-compromise/compromise/issues).
+* pickup an [open issue](https://github.com/nlp-compromise/compromise/issues).
 
 ## Creating an issue
 If you've found a bug, please check if you're running [the latest version](npmjs.com/package/compromise):
