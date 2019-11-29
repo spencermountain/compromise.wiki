@@ -99,6 +99,8 @@ Once the plugin is applied, things should work just as normal.
 
 - results of `.canbe()` are more like `.match()`
 
+- `.normalize()` doesn't transform numbers anymore - use [compromise-numbers](https://observablehq.com/@spencermountain/compromise-numbers)
+
 - more consistent behaviour for `.replace('foo [bar]', 'baz')`
 
 - `.numbers()` results no longer include Units, by default. Get them with `.numbers().units()`
