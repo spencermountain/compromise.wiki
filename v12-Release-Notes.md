@@ -74,8 +74,6 @@ our new plugin scheme allows us to easily add all sorts of behaviour to compromi
 
 - **.ngrams()** - ngram functionality has been moved to [compromise-ngrams](https://github.com/spencermountain/compromise/tree/master/plugins/ngrams)
 
-- **.people()**, **.places()**, **.organizations()**, **.topics()** - these have been moved to [compromise-entities](https://github.com/spencermountain/compromise/tree/master/plugins/entities)
-
 - **.dates()** - date parsing has been moved to [compromise-dates](https://github.com/spencermountain/compromise/tree/master/plugins/dates)
 
 - **.adjectives()** - adjective conjugation has been moved to [compromise-adjectives](https://github.com/spencermountain/compromise/tree/master/plugins/adjectives)
